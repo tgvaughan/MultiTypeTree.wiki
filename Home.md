@@ -1,1 +1,1 @@
-Welcome to the ColouredTree wiki!
+This page is a stub.
