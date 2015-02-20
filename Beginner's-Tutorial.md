@@ -8,10 +8,13 @@ In order to proceed, ensure you have the latest version (2.2 or later) of [BEAST
 
 ## Installing the MultiTypeTree package
 
-You can install this package via BEAUti's package manager.  To do this, follow these steps:
+You can easily install this package via BEAUti's package manager.  To do this, follow these steps:
 
 1. Start BEAUti
 2. From the *File* menu, select *Manage packages*.
 3. Find "MultiTypeTree" in the list of packages shown, select it and then click "Install/Upgrade":
 
 [[images/PackageManager.png]]
+
+4. Restart BEAUti.  This is very important.  Strange behaviour will result if you do not restart the program.
+5. From the *File* menu, select *Templates* and then *MultiTypeTree* from the menu that appears.
