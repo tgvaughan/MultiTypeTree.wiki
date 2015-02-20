@@ -1,1 +1,1 @@
-This page is a stub.
+This wiki is where tutorials describing how to use the MultiTypeTree package will be kept.
