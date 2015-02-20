@@ -36,3 +36,4 @@ where PREFIX depends on your platform:
 In all cases, `$HOME` refers to your home directory.
 
 Once this file is loaded, your BEAUti screen should look something like the following:
+[[images/SeqsLoaded.png]]
