@@ -23,8 +23,16 @@ You can easily install this package via BEAUti's package manager.  To do this, f
 From the *File* menu, select *Template* and then choose *MultiTypeTree*:
 [[images/MultiTypeTreeTemplate.png]]
 
-Once the template is loaded, we can load in our example sequence data by once again opening the *File* menu and selecting *Import sequence alignment*.  This will open a file selection dialog box.  The example influenza sequence data file is named "h3n2.fna" and can be found in the following directory:
+Once the template is loaded, we can load in our example sequence data by once again opening the *File* menu and selecting *Import sequence alignment*.  This will open a file selection dialog box.  The example influenza sequence data file is named `h3n2.fna` and can be found in the following directory:
 
-    PREFIX/2.2/MultiTypeTree/examples/
+    `PREFIX/2.2/MultiTypeTree/examples/`
 
 where PREFIX depends on your platform:
+
+* For Linux, PREFIX is `$HOME/.beast`
+* For Mac OS X, PREFIX is `$HOME/Library/Application Support/BEAST`
+* For Windows, PREFIX is `$HOME\BEAST`
+
+In all cases, `$HOME` refers to your home directory.
+
+Once this file is loaded, your BEAUti screen should look something like the following:
