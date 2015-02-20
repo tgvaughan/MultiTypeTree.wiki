@@ -16,5 +16,6 @@ You can easily install this package via BEAUti's package manager.  To do this, f
 
 [[images/PackageManager.png]]
 
-4. Restart BEAUti.  This is very important.  Strange behaviour will result if you do not restart the program.
-5. From the *File* menu, select *Templates* and then *MultiTypeTree* from the menu that appears.
+4. **Restart BEAUti.**  This is very important.  Strange behaviour will result if you do not restart the program.
+5. From the *File* menu, select *Templates* and then *MultiTypeTree* from the menu that appears:
+[[images/MultiTypeTreeTemplate.png]]
