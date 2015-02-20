@@ -44,10 +44,19 @@ Once the template is loaded, we can load in our example sequence data.  In our c
 > CY012432_NewZealand_2000.81643836
 ---------------------------CCATGAAGACTATCATTGCTTTGAGCTACATTT...
 ```
-The lines beginning with ">" are labels for the sequences immediately following.  In general, these labels have no special format, but in this file each label is a "_"-delimited triple.  The first element of each triple is the GenBank accession number of the sequence, the second is the geographical region from which it was sampled, and the third is the time at which it was sampled measured in calendar years or fractions thereof.  (The ellipses are not in the file, but are used here to indicate that sequence has been truncated.)
+
+The lines beginning with ">" are labels for the sequences immediately
+following.  In general, these labels have no special format, but in this file
+each label is a underscore-delimited triple.  The first element of each triple
+is the GenBank accession number of the sequence, the second is the geographical
+region from which it was sampled, and the third is the time at which it was
+sampled measured in calendar years or fractions thereof.  (The ellipses are not
+in the file, but are used here to indicate that sequence has been truncated.)
 
 
-  To load this file, open the *File* menu and select *Import alignment*.  This will open a file selection dialog box.  The example influenza sequence data file is named `h3n2.fna` and can be found in the following directory:
+To load this file, open the *File* menu and select *Import alignment*.  This
+will open a file selection dialog box.  The example influenza sequence data
+file is named `h3n2.fna` and can be found in the following directory:
 
     `PREFIX/2.2/MultiTypeTree/examples/`
 
@@ -61,3 +70,22 @@ In all cases, `$HOME` refers to your home directory.
 
 Once this file is loaded, your BEAUti screen should look something like the following:
 [[images/SeqsLoaded.png]]
+
+## Setting up dates
+
+Once the data is loaded, the next step is to specify the times at which the sequences were sampled:
+
+1. Select the "Tip Dates" panel.
+2. Check the "use tip dates" checkbox.
+3. Click the "Guess" button at the top-right of the panel. This opens a dialog
+   that allows sample times to be loaded from a file or inferred (guessed) from
+   the sequence labels.
+4. Because the times are included as the last element of the
+   underscore-delimited triple in the header, choose the "use everything" radio
+   button and select "after last" from the drop-down menu. (Note that the
+   underscore character is already chosen as the delimiter.)
+5. Click "OK".
+
+You should now find that the tip date table is populated with times that match
+those in the sequence headers, and that the last column of the table contains
+"heights" (times before most recent sample) calculated from the times.
