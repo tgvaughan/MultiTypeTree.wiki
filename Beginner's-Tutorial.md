@@ -18,10 +18,14 @@ You can easily install this package via BEAUti's package manager.  To do this, f
 
 4. **Restart BEAUti.**  This is very important.  Strange behaviour will result if you do not restart the program.
 
-## Setting up the analysis using BEAUti
+# Setting up the analysis using BEAUti
+
+## Loading the Template
 
 From the *File* menu, select *Template* and then choose *MultiTypeTree*:
 [[images/MultiTypeTreeTemplate.png]]
+
+## Loading the data
 
 Once the template is loaded, we can load in our example sequence data by once again opening the *File* menu and selecting *Import alignment*.  This will open a file selection dialog box.  The example influenza sequence data file is named `h3n2.fna` and can be found in the following directory:
 
