@@ -14,4 +14,4 @@ You can install this package via BEAUti's package manager.  To do this, follow t
 2. From the *File* menu, select *Manage packages*.
 3. Find "MultiTypeTree" in the list of packages shown, select it and then click "Install/Upgrade":
 
-![](https://github.com/CompEvol/MultiTypeTree/wik/images/PackageManager.png)
+![Image](https://github.com/CompEvol/MultiTypeTree/wik/images/PackageManager.png)
