@@ -124,9 +124,27 @@ unknown (estimated) proportion of invariant sites. To configure this in BEAUti:
 
 1. Switch to the "Site Model" panel.
 2. Select GTR from the drop-down menu (the default option is JC69).
-3. For the "Gamma Category Count" enter "4" - this will allow for 4 distinct rate categories for the site-to-site variation.
-4. For the "Proportion Invariant" enter "0.5" (or really any other number greater than 0 and less than 1).
+3. For the "Gamma Category Count" enter "4" - this will allow for 4 distinct
+   rate categories for the site-to-site variation.
+4. For the "Proportion Invariant" enter "0.5" (or really any other number
+   greater than 0 and less than 1).
 
 The BEAUti panel should now look like the following:
 
 [[images/SiteModel.png]]
+
+Note that the unchecked estimate box next to the CT rate is important to
+maintain identifiability.  (All the other transition rates can be considered
+relative to the CT rate.)  Note also that the "Substitution rate" defined on
+this panel should be left unestimated for a similar reason - we use the "Clock
+rate" defined in the "Clock Model" panel to determine the average per unit time
+rate of sequence evolution.  Used this way, the "substitution rate" is
+therefore not actually a rate (it's actually dimensionless) but is instead a
+rate multiplier that in our case we fix at 1.
+
+## Clock model
+
+For this analysis we assume a strict clock.  The default values given in the
+"Clock Model" panel are therefore sufficient. (By default the `Clock.rate`
+parameter is estimated whenever sequences are serially sampled.)
+
