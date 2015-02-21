@@ -118,15 +118,12 @@ with locations that match those in the sequence headers, as follows:
 
 ## Substitution model
 
-For this analysis, we use a GTR substitution model with (discretized)
-Gamma-distributed site-to-site variations in the substitution rate and an
-unknown (estimated) proportion of invariant sites. To configure this in BEAUti:
+For this analysis, we use a GTR substitution model with an unknown (estimated)
+proportion of invariant sites. To configure this in BEAUti:
 
 1. Switch to the "Site Model" panel.
 2. Select GTR from the drop-down menu (the default option is JC69).
-3. For the "Gamma Category Count" enter "4" - this will allow for 4 distinct
-   rate categories for the site-to-site variation.
-4. For the "Proportion Invariant" enter "0.5" (or really any other number
+3. For the "Proportion Invariant" enter "0.5" (or really any other number
    greater than 0 and less than 1).
 
 The BEAUti panel should now look like the following:
@@ -142,13 +139,13 @@ rate of sequence evolution.  Used this way, the "substitution rate" is
 therefore not actually a rate (it's actually dimensionless) but is instead a
 rate multiplier that in our case we fix at 1.
 
-## Clock model
+## Defining Clock model
 
 For this analysis we assume a strict clock.  The default values given in the
 "Clock Model" panel are therefore sufficient. (By default the `Clock.rate`
 parameter is estimated whenever sequences are serially sampled.)
 
-## Priors
+## Adjusting Priors
 
 Because the structured coalescent is a model-based prior on the (multi-type)
 tree distribution, setting up the "Priors" panel is a particularly important
@@ -170,3 +167,7 @@ part of setting up this analysis.
 With the parameter priors de-expanded, the panel should finally appear as below:
 
 [[images/Priors.png]]
+
+## MCMC Settings
+
+# Running the analysis using BEAST
