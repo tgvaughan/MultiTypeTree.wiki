@@ -84,8 +84,13 @@ Once the data is loaded, the next step is to specify the times at which the sequ
    underscore-delimited triple in the header, choose the "use everything" radio
    button and select "after last" from the drop-down menu. (Note that the
    underscore character is already chosen as the delimiter.)
-5. Click "OK".
+
+[[images/TipDates.png]]
+
+5. Finally, click "OK".
 
 You should now find that the tip date table is populated with times that match
 those in the sequence headers, and that the last column of the table contains
-"heights" (times before most recent sample) calculated from the times.
+"heights" (times before most recent sample) calculated from the times:
+
+[[images/TipDates2.png]]
