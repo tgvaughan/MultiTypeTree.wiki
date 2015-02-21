@@ -148,3 +148,20 @@ For this analysis we assume a strict clock.  The default values given in the
 "Clock Model" panel are therefore sufficient. (By default the `Clock.rate`
 parameter is estimated whenever sequences are serially sampled.)
 
+## Priors
+
+Because the structured coalescent is a model-based prior on the (multi-type)
+tree distribution, setting up the "Priors" panel is a particularly important
+part of setting up this analysis.
+
+1. Click the arrow to the left of the `structuredCoalescent.t:h3n2` parameter
+   to expand the tree prior.
+2. Click the up-arrow on the "number of demes" spinner to change its value to
+   3, matching the number of discrete locations in our model.
+3. Use the drop-down menus to change the priors for the `clockRate.c:h3n2`,
+   `popSizes.t:h3n2` and `rateMatrix.t:h3n2` parameters to "Log Normal".
+4. Click the arrows on the left-hand side of each of these parameters to alter the details of these priors, changing the `M` parameter to "0" and the `S` parameter to 4.
+
+With the parameter priors de-expanded, the panel should finally appear as below:
+
+[[images/Priors.png]]
