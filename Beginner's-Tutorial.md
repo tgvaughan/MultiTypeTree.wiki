@@ -115,3 +115,18 @@ After clicking "OK" you should find that the tip location table is populated
 with locations that match those in the sequence headers, as follows:
 
 [[images/TipLocations2.png]]
+
+## Substitution model
+
+For this analysis, we use a GTR substitution model with (discretized)
+Gamma-distributed site-to-site variations in the substitution rate and an
+unknown (estimated) proportion of invariant sites. To configure this in BEAUti:
+
+1. Switch to the "Site Model" panel.
+2. Select GTR from the drop-down menu (the default option is JC69).
+3. For the "Gamma Category Count" enter "4" - this will allow for 4 distinct rate categories for the site-to-site variation.
+4. For the "Proportion Invariant" enter "0.5" (or really any other number greater than 0 and less than 1).
+
+The BEAUti panel should now look like the following:
+
+[[images/SiteModel.png]]
