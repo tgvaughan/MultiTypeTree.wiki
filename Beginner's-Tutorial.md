@@ -94,3 +94,27 @@ those in the sequence headers, and that the last column of the table contains
 "heights" (times before most recent sample) calculated from the times:
 
 [[images/TipDates2.png]]
+
+## Setting up locations
+
+Now we've specified the sampling times, we move on to specifying the sampling
+locations.  To do this, we follow a very similar set of steps to those we used
+to set the sample times:
+
+1. Select the "Tip Locations" panel.  You'll find that the locations are
+   already populated with default values.
+2. Click the "Guess" button at the top-right of the panel.  This opens the same
+   dialog that we saw in the previous section.
+3. Because the locations are included as the second element of the
+   underscore-delimited triple in the header, choose the "split on character"
+   radio button and select group 2 from the drop-down menu.  (Note again that the
+   underscore character is already chosen as the delimiter.)
+
+[[images/TipLocations.png]]
+
+5. Finally, click "OK".
+
+You should now find that the tip location table is populated with locations
+that match those in the sequence headers, as follows:
+
+[[images/TipLocations2.png]]
