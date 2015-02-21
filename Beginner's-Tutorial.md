@@ -87,11 +87,10 @@ Once the data is loaded, the next step is to specify the times at which the sequ
 
 [[images/TipDates.png]]
 
-5. Finally, click "OK".
-
-You should now find that the tip date table is populated with times that match
-those in the sequence headers, and that the last column of the table contains
-"heights" (times before most recent sample) calculated from the times:
+After clicking "OK" you should find that the tip date table is populated with
+times that match those in the sequence headers, and that the last column of the
+table contains "heights" (times before most recent sample) calculated from the
+times:
 
 [[images/TipDates2.png]]
 
@@ -112,9 +111,7 @@ to set the sample times:
 
 [[images/TipLocations.png]]
 
-5. Finally, click "OK".
-
-You should now find that the tip location table is populated with locations
-that match those in the sequence headers, as follows:
+After clicking "OK" you should find that the tip location table is populated
+with locations that match those in the sequence headers, as follows:
 
 [[images/TipLocations2.png]]
