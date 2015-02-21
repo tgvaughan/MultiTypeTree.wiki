@@ -170,4 +170,15 @@ With the parameter priors de-expanded, the panel should finally appear as below:
 
 ## MCMC Settings
 
-# Running the analysis using BEAST
+In the MCMC panel, we can adjust the number of steps to use in the MCMC chain
+that will be used to sample from the joint posterior over multi-type trees and
+all of the model parameters.  In this case, we will stick with the default of
+10 million steps.
+
+We can also adjust the fraction of sampled states that are written to the log
+and tree log files. Again, we will use the default values.
+
+# Saving and  Running the analysis
+
+At this point we have fully specified our analysis in BEAUti.  To actually run
+it, we need to save the model to an XML file and then run BEAST on that file.
