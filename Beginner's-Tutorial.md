@@ -187,8 +187,23 @@ that will be used to sample from the joint posterior over multi-type trees and
 all of the model parameters.  In this case, we will stick with the default of
 10 million steps.
 
-We can also adjust the fraction of sampled states that are written to the log
-and tree log files. Again, we will use the default values.
+This panel also lets us adjust the fraction of sampled states that are written
+to the log and tree log files.
+
+Notice that the MultiTypeTree template provides a special log type: the
+"maptreelog".  This produces a file containing running estimates of the
+*maximum a posteriori* multi-type tree over the course of the analysis.  For
+this particular log type, the sampling period defined in the "Log Every" field
+also determines the fraction of trees that will be assessed as MAP tree
+candidates.  The default value therefore causes only 1 tree in every 10000 to
+be considered for this position:
+
+[[images/MAPTreeLogger.png]]
+
+Using smaller sampling periods will improve the accuracy of the MAP estimate at
+the expense of increased time spent writing trees to disk and increased log
+file size.
+
 
 ## Saving the analysis specification
 
