@@ -1,10 +1,22 @@
 # Introduction
 
-In this tutorial, we will use the [BEAST 2](http://www.beast2.org/) package [MultiTypeTree](http://compevol.github.io/MultiTypeTree) to perform a Bayesian phylogenetic analysis of an influenza data set using the structured coalescent model.
+In this tutorial, we will use the [BEAST 2](http://www.beast2.org/) package
+[MultiTypeTree](http://compevol.github.io/MultiTypeTree) to perform a Bayesian
+phylogenetic analysis of an influenza data set using the structured coalescent
+model.
+
+The data set used in this tutorial is a thinned (150 sequence) subset of the
+(980 sequence) data set used in the publication [Vaughan et al.,
+2014](http://dx.doi.org/10.1093/bioinformatics/btu201), which in turn was
+assembled from publicly-available data sets provided by various authors on
+[GenBank](http://www.ncbi.nlm.nih.gov/genbank/).
 
 ## Software Requirements
 
-In order to proceed, ensure you have the latest version (2.2 or later) of [BEAST 2](http://www.beast2.org/) installed.  To analyze the inference results you'll also need a recent version of [Tracer](http://tree.bio.ed.ac.uk/software/tracer/).
+In order to proceed, ensure you have the latest version (2.2 or later) of
+[BEAST 2](http://www.beast2.org/) installed.  To analyze the inference results
+you'll also need a recent version of
+[Tracer](http://tree.bio.ed.ac.uk/software/tracer/).
 
 ## Installing the MultiTypeTree package
 
@@ -178,11 +190,25 @@ all of the model parameters.  In this case, we will stick with the default of
 We can also adjust the fraction of sampled states that are written to the log
 and tree log files. Again, we will use the default values.
 
-## Saving the analysis
+## Saving the analysis specification
 
 At this point we have fully specified our analysis in BEAUti.  To actually run
 it, we need to save the model to an XML file and then run BEAST on that file.
 To save the model, simply select *Save* from the *File* menu:
 
 [[images/FileSave.png]]
+
+Then enter a useful filename.  For this analysis, something like "h3n2" will
+suffice.  BEAUti will automatically append ".xml" to the file name you specify.
+
+
+# Running the analysis using BEAST
+
+To run the analysis, simply start BEAST 2 in the manner appropriate for your
+platform, then select the file you generated in the last section as the input
+file.  (Refer to the documentation provided at
+(www.beast2.org)[http://www.beast2.org/] for detailed instructions.)
+
+# Analyzing the results
+
 
