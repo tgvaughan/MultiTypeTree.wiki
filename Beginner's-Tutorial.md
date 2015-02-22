@@ -124,7 +124,7 @@ proportion of invariant sites. To configure this in BEAUti:
 1. Switch to the "Site Model" panel.
 2. Select GTR from the drop-down menu (the default option is JC69).
 3. For the "Proportion Invariant" enter "0.5" (or really any other number
-   greater than 0 and less than 1).
+   greater than 0 and less than 1) and check the adjacent "estimate" checkbox.
 
 The BEAUti panel should now look like the following:
 
@@ -178,7 +178,11 @@ all of the model parameters.  In this case, we will stick with the default of
 We can also adjust the fraction of sampled states that are written to the log
 and tree log files. Again, we will use the default values.
 
-# Saving and  Running the analysis
+## Saving the analysis
 
 At this point we have fully specified our analysis in BEAUti.  To actually run
 it, we need to save the model to an XML file and then run BEAST on that file.
+To save the model, simply select *Save* from the *File* menu:
+
+[[images/FileSave.png]]
+
