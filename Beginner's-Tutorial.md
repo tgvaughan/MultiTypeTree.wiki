@@ -313,6 +313,7 @@ Firefox](https://www.mozilla.org/en-US/firefox/).
 # Final notes
 
 Over the course of this tutorial we have learned how to
+
 1. install the MultiTypeTree package,
 2. put together a structured coalescent analysis using BEAUti,
 3. run the analysis using BEAST, and
@@ -335,6 +336,7 @@ The second point is this:
     estimate too seriously.
 
 This is for the following reasons:
+
 1. This is only an __estimate__ of the MAP tree.
 2. Even the true MAP is only a __point estimate__.  It tells us nothing about
    the uncertainty associated with any of the migrations/coalescences depicted.
