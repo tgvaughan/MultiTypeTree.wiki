@@ -173,7 +173,7 @@ part of setting up this analysis.
 4. Use the drop-down menus to change the priors for the `clockRate.c:h3n2`,
    `popSizes.t:h3n2` and `rateMatrix.t:h3n2` parameters to "Log Normal".
 5. Click the arrows on the left-hand side of each of these parameters to alter
-   the details of these priors, changing the `M` parameter to "0" and the `S`
+   the details of these priors, changing the `M` parameter to 0 and the `S`
    parameter to 4.
 
 With the parameter priors de-expanded, the panel should finally appear as below:
