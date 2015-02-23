@@ -269,10 +269,12 @@ still very low, even after all 10 million steps have been taken. This is
 especially true for the migration rate matrix elements, and means that these
 results should not be trusted until many more samples have been collected. (In
 the [published](http://dx.doi.org/10.1093/bioinformatics/btu201) analysis,
-nearly 4 hundred million steps and more than 6 times as many sequences were
+nearly 400 million steps and more than 6 times as many sequences were
 used.)
 
 The take-home message is this:  estimating migration rates is _hard_ - be
 prepared to wait a long time for solid results.
 
-## Tree set visualization
+## Tree log visualization
+
+[[images/maptree.svg]]
