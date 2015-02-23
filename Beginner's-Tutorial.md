@@ -272,14 +272,11 @@ the [published](http://dx.doi.org/10.1093/bioinformatics/btu201) analysis,
 nearly 400 million steps and more than 6 times as many sequences were
 used.)
 
-The take-home message is this:  estimating migration rates is _hard_ - be
-prepared to wait a long time for solid results.
-
 ## Tree log visualization
 
 Phylogenetic tree visualizers such as
 [FigTree](http://tree.bio.ed.ac.uk/software/figtree/) can be used to visualize
-the trees contained in the tree log `h3n2.h3n2.trees` and the MAP tree estimate
+the sampled trees contained in the tree log `h3n2.h3n2.trees` and the MAP tree estimate
 log `h3n2.h3n2.map.trees`.
 
 To view these log files using FigTree simply start the program, choose
@@ -299,14 +296,48 @@ click the "Colours" button next to "Setup", then choose "saturation" as the
 "Primary", set the "Secondary count" to 3 and click "OK".  You might also wish
 to increase the line weight and add a legend for the colours.
 
-The following shows the final tree of `h3n2.h3n2.map.log` in FigTree:
+The following shows the final tree of `h3n2.h3n2.map.log` in FigTree, which
+represents our sampled estimate of the MAP multi-type tree:
 
 [[images/FigTree.png]]
 
 Note that FigTree can take an extremely long time to load even relatively small
 (a few megabyte) multi-type tree log files.  If this becomes a problem, an
-alternative is to use [IcyTree](http://tgvaughan.gihub.io/icytree), which is a
+alternative is to use [IcyTree](http://tgvaughan.github.io/icytree), which is a
 browser-based phylogenetic tree viewer that usually loads these log files
 orders of magnitude more quickly.  IcyTree runs best under recent versions of
 [Google Chrome](http://www.google.com/chrome) and [Mozilla
 Firefox](https://www.mozilla.org/en-US/firefox/).
+
+
+# Final notes
+
+Over the course of this tutorial we have learned how to
+1. install the MultiTypeTree package,
+2. put together a structured coalescent analysis using BEAUti,
+3. run the analysis using BEAST, and
+4. view the results using Tracer and FigTree.
+
+Before finishing, there are a couple of important points that need to be made.
+The first of these is simply this:
+
+    Estimating migration rates is _hard_ - be prepared to wait a long time for solid results.
+
+This is especially true for models with 4 or more locations/types/demes.  In
+those cases, you will probably want to start thinking about using informative
+priors on the rate parameters, or at very least setting strict upper (and
+lower) bounds on the rate parameters.
+
+The second point is this:
+
+    Even though it's very tempting, try not to take the MAP tree estimate too seriously.
+
+This is for the following reasons:
+1. This is only an __estimate__ of the MAP tree.
+2. Even the true MAP is only a __point estimate__.  It tells us nothing about
+   the uncertainty associated with any of the migrations/coalescences depicted.
+
+For quantitative purposes it is much better to look only at the marginal
+distributions of parameters such as those present in the parameter log file.
+One can also compute additional summary statistics from the tree log file using
+the TreeLogAnalyser utility that is distributed with BEAST.
