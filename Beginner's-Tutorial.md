@@ -15,8 +15,8 @@ assembled from publicly-available data sets provided by various authors on
 
 In order to proceed, ensure you have the latest version (2.2 or later) of
 [BEAST 2](http://www.beast2.org/) installed.  To analyze the inference results
-you'll also need a recent version of
-[Tracer](http://tree.bio.ed.ac.uk/software/tracer/).
+you'll also need a recent versions of
+[Tracer](http://tree.bio.ed.ac.uk/software/tracer/) and [FigTree](http://tree.bio.ed.ac.uk/software/figtree/).
 
 ## Installing the MultiTypeTree package
 
