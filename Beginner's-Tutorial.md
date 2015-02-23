@@ -321,7 +321,8 @@ Over the course of this tutorial we have learned how to
 Before finishing, there are a couple of important points that need to be made.
 The first of these is simply this:
 
-    Estimating migration rates is _hard_ - be prepared to wait a long time for solid results.
+    Estimating migration rates is _hard_ - be prepared to wait
+    a long time for solid results.
 
 This is especially true for models with 4 or more locations/types/demes.  In
 those cases, you will probably want to start thinking about using informative
@@ -330,7 +331,8 @@ lower) bounds on the rate parameters.
 
 The second point is this:
 
-    Even though it's very tempting, try not to take the MAP tree estimate too seriously.
+    Even though it's very tempting, try not to take the MAP tree estimate
+    too seriously.
 
 This is for the following reasons:
 1. This is only an __estimate__ of the MAP tree.
