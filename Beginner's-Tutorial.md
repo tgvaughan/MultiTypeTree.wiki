@@ -277,4 +277,4 @@ prepared to wait a long time for solid results.
 
 ## Tree log visualization
 
-[[images/maptree.svg]]
+[[images/maptree.png]]
