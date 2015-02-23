@@ -222,7 +222,7 @@ suffice.  BEAUti will automatically append ".xml" to the file name you specify.
 To run the analysis, simply start BEAST 2 in the manner appropriate for your
 platform, then select the file you generated in the last section as the input
 file.  (Refer to the documentation provided at
-(www.beast2.org)[http://www.beast2.org/] for detailed instructions.)
+[www.beast2.org](http://www.beast2.org/) for detailed instructions.)
 
 The 10 million steps require a bit over an hour to complete on a modern desktop
 computer.  However, once the analysis is running you can immediately begin
