@@ -331,8 +331,8 @@ lower) bounds on the rate parameters.
 
 The second point is this:
 
-    Even though it's very tempting, try not to take the MAP tree estimate
-    too seriously.
+    Even though it's very tempting, try not to take the MAP tree
+    estimate too seriously.
 
 This is for the following reasons:
 1. This is only an __estimate__ of the MAP tree.
