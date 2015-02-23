@@ -277,4 +277,36 @@ prepared to wait a long time for solid results.
 
 ## Tree log visualization
 
-[[images/maptree.png]]
+Phylogenetic tree visualizers such as
+[FigTree](http://tree.bio.ed.ac.uk/software/figtree/) can be used to visualize
+the trees contained in the tree log `h3n2.h3n2.trees` and the MAP tree estimate
+log `h3n2.h3n2.map.trees`.
+
+To view these log files using FigTree simply start the program, choose
+File-&gt;Open, then select one of the tree log files using the file selection
+dialog. During loading, a dialog will appear asking for a name to use to refer
+to the node labels of the tree.  It's fine to accept the default "label" by
+just pressing OK.
+
+Once the file is loaded, you will see the first tree it contains.  In order to
+select a different tree, expand the "Current Tree" pane from the list on the
+left and edit the integer value displayed (or use the spinner controls).
+
+To use colours to represent the types on the tree branches, expand the
+"Appearance" pane from the same list and choose "type" from the drop-down menu
+labeled "Colour by:".  The default colours are difficult to distinguish, so
+click the "Colours" button next to "Setup", then choose "saturation" as the
+"Primary", set the "Secondary count" to 3 and click "OK".  You might also wish
+to increase the line weight and add a legend for the colours.
+
+The following shows the final tree of `h3n2.h3n2.map.log` in FigTree:
+
+[[images/FigTree.png]]
+
+Note that FigTree can take an extremely long time to load even relatively small
+(a few megabyte) multi-type tree log files.  If this becomes a problem, an
+alternative is to use [IcyTree](http://tgvaughan.gihub.io/icytree), which is a
+browser-based phylogenetic tree viewer that usually loads these log files
+orders of magnitude more quickly.  IcyTree runs best under recent versions of
+[Google Chrome](http://www.google.com/chrome) and [Mozilla
+Firefox](https://www.mozilla.org/en-US/firefox/).
