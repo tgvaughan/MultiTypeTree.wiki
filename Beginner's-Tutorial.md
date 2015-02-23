@@ -224,6 +224,55 @@ platform, then select the file you generated in the last section as the input
 file.  (Refer to the documentation provided at
 (www.beast2.org)[http://www.beast2.org/] for detailed instructions.)
 
+The 10 million steps require a bit over an hour to complete on a modern desktop
+computer.  However, once the analysis is running you can immediately begin
+looking at the results by following the instructions in the next section.
+
 # Analyzing the results
 
+The results of the analysis primarily consist of two parts:
 
+1. The parameter log, which is written to the file `h3n2.log`.
+2. The tree log, which is written to `h3n2.h3n2.trees`.
+
+In addition, the file `h3n2.h3n2.map.trees` contains the running estimate of
+the MAP tree as a function of MCMC step number.
+
+## Parameter log file analysis
+
+We can use the program [Tracer](http://tree.bio.ed.ac.uk/software/tracer/) to
+view the parameter log file. To do this, start Tracer and then press the "+"
+button in the top-left hand corner of the window (under "Trace files"). Select
+the log file for this analysis (`h3n2.log`) from the file selection dialog box.
+The "Traces" table will then be populated with parameters and summary
+statistics corresponding to our structured coalescent analysis.
+
+Important traces are:
+* `migModel.t:h3n2_popSize_*`: These give the (effective) structured coalescent
+  population sizes for each of the locations in your model.
+
+* `migModel.t:h3n2_rateMatrix_A_B`: These give the structured coalescent immigration rates from B to A.
+
+* `Tree.t:h3n2_count_A_to_B`: these give the actual number of ancestral
+  migrations from location A to location B (**backward in time**).
+
+The panels tabs at the top-right of the window can be used to display one or
+more selected traces in various ways.  For example, selecting the three
+population size traces and choosing the "Marginal prob distribution" panel
+results in the following useful comparison between the sampled population size
+marginal posterior distributions:
+
+[[images/Tracer.png]]
+
+Observe that the effective sample size (ESS) estimates in the above figure are
+still very low, even after all 10 million steps have been taken. This is
+especially true for the migration rate matrix elements, and means that these
+results should not be trusted until many more samples have been collected. (In
+the [published](http://dx.doi.org/10.1093/bioinformatics/btu201) analysis,
+nearly 4 hundred million steps and more than 6 times as many sequences were
+used.)
+
+The take-home message is this:  estimating migration rates is _hard_ - be
+prepared to wait a long time for solid results.
+
+## Tree set visualization
