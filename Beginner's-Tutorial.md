@@ -240,7 +240,9 @@ The results of the analysis primarily consist of two parts:
 2. The tree log, which is written to `h3n2.h3n2.trees`.
 
 In addition, the file `h3n2.h3n2.map.trees` contains the running estimate of
-the MAP tree as a function of MCMC step number.
+the MAP tree as a function of MCMC step number, while the file
+`h3n2.h3n2.typedNode.trees` is the TreeAnnotator-compatible file we'll use to
+assemble a summary tree.
 
 ## Parameter log file analysis
 
