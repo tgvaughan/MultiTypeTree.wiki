@@ -190,7 +190,7 @@ all of the model parameters.  In this case, we will stick with the default of
 This panel also lets us adjust the fraction of sampled states that are written
 to the log and tree log files.
 
-Notice that the MultiTypeTree template provides a special log type: the
+Notice that the MultiTypeTree template provides two special log types: the first is
 "maptreelog".  This produces a file containing running estimates of the
 *maximum a posteriori* multi-type tree over the course of the analysis.  For
 this particular log type, the sampling period defined in the "Log Every" field
@@ -204,6 +204,10 @@ Using smaller sampling periods will improve the accuracy of the MAP estimate at
 the expense of increased time spent writing trees to disk and increased log
 file size.
 
+The second MultiTypeTree specific log type is the "typednodetreelog".  This
+records trees in which only the coalescent nodes are annotated with ancestral
+locations.  The log file can be analyzed using TreeAnnotator to produce a
+summary tree.
 
 ## Saving the analysis specification
 
