@@ -280,40 +280,52 @@ used.)
 
 ## Tree log visualization
 
-Phylogenetic tree visualizers such as
+The popular phylogenetic tree visualizer
 [FigTree](http://tree.bio.ed.ac.uk/software/figtree/) can be used to visualize
-the sampled trees contained in the tree log `h3n2.h3n2.trees` and the MAP tree estimate
-log `h3n2.h3n2.map.trees`.
+the sampled trees contained in the tree log `h3n2.h3n2.trees` and the MAP tree
+estimate log `h3n2.h3n2.map.trees`.  Be warned, however, that FigTree currently
+takes an extremely long time to load even relatively small (a few megabyte)
+MultiTypeTree logs.
 
-To view these log files using FigTree simply start the program, choose
-File-&gt;Open, then select one of the tree log files using the file selection
-dialog. During loading, a dialog will appear asking for a name to use to refer
-to the node labels of the tree.  It's fine to accept the default "label" by
-just pressing OK.
+For this reasons we suggest using [IcyTree](http://tgvaughan.github.io/icytree)
+to view tree log files and maybe switching to FigTree to visualize summary
+trees as discussed in the next section.  (Also, IcyTree can be used to export
+individual trees from a large log file for subsequent viewing using FigTree.)
+IcyTree is a tree viewer that runs in a web browser.  It runs best under recent
+versions of [Google Chrome](http://www.google.com/chrome) and [Mozilla
+Firefox](https://www.mozilla.org/en-US/firefox/) (in that order).
 
-Once the file is loaded, you will see the first tree it contains.  In order to
-select a different tree, expand the "Current Tree" pane from the list on the
-left and edit the integer value displayed (or use the spinner controls).
+To view MultiTypeTree log files using IcyTree, simply navigate to the IcyTree
+web page, select "Load from file" from the "File" menu, then select one of the
+tree log files using the file selection dialog. Once the file is loaded you
+will see the first tree it contains.  In order to select a different tree, move
+the mouse pointer over the box in the lower-left corner of the window.  This
+box will expand to a small dialog containing buttons allowing you to navigate
+between trees. The '<' and '>' buttons move in steps of 1 tree, while '<<' and
+'>>' move 10% of the tree file per click.  You can also directly enter the
+index of a tree.  (Note that there are keyboard shortcuts for almost all
+commands in IcyTree and that these can be found by selecting "Keyboard
+shortcuts" from the "Help" menu.)
 
-To use colours to represent the types on the tree branches, expand the
-"Appearance" pane from the same list and choose "type" from the drop-down menu
-labeled "Colour by:".  The default colours are difficult to distinguish, so
-click the "Colours" button next to "Setup", then choose "saturation" as the
-"Primary", set the "Secondary count" to 3 and click "OK".  You might also wish
-to increase the line weight and add a legend for the colours.
+Initially the trees edges will be uncoloured.  To colour the edges according to
+the edge type, open the "Style" menu, navigate to the "Colour edges by" submenu
+and select "type". A legend and axis can be added by choosing "Display legend"
+and "Display axis" from the same menu.
 
-The following shows the final tree of `h3n2.h3n2.map.log` in FigTree, which
+The following shows the final tree of `h3n2.h3n2.map.log` in IcyTree, which
 represents our sampled estimate of the MAP multi-type tree:
 
-[[images/FigTree.png]]
+[[images/IcyTree.png]]
 
-Note that FigTree can take an extremely long time to load even relatively small
-(a few megabyte) multi-type tree log files.  If this becomes a problem, an
-alternative is to use [IcyTree](http://tgvaughan.github.io/icytree), which is a
-browser-based phylogenetic tree viewer that usually loads these log files
-orders of magnitude more quickly.  IcyTree runs best under recent versions of
-[Google Chrome](http://www.google.com/chrome) and [Mozilla
-Firefox](https://www.mozilla.org/en-US/firefox/).
+While IcyTree is useful for rapidly visualizing the results of an analysis, it
+is not nearly as feature-rich as FigTree and not as capable for producing
+publication-quality graphics.  Happily, however, IcyTree can extract single
+trees from larger log files. Simply navigate to the desired tree, open the
+"File" menu, choose the "Export tree as" submenu and select "NEXUS file". (It
+is important to select "NEXUS" instead of "Newick" as the Newick format does
+not support the annotations that MultiTypeTree uses to mark the edge types.
+
+## Producing a summary tree using TreeAnnotator
 
 
 # Final notes
