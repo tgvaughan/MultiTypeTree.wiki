@@ -327,6 +327,38 @@ not support the annotations that MultiTypeTree uses to mark the edge types.
 
 ## Producing a summary tree using TreeAnnotator
 
+While it is tempting to view the MAP tree shown above as the primary result of
+the phylogenetic side of our analysis it is very important to remember that
+this is only a point estimate and says nothing about the uncertainty present in
+the result.  This is an important drawback, as we have done a full Bayesian
+analysis and have access to a large number of samples from the full posterior
+in the tree log files. The MAP tree discards almost all of this information.
+
+We can make better use of our raw analysis results by using the TreeAnnotator
+program which is distributed with BEAST to analyze the
+`h3n2.h3n2.typedNode.trees` which were produced by our MCMC run.  To do this,
+simply load TreeAnnotator and select the `h3n2.h3n2.typedNode.trees` file as
+the input file and `h3n2.h3n2.summary.tree` as the output file.  Select "Mean
+heights" from the "Node heights" menu and set the burn-in percentage to 10:
+
+[[images/TreeAnnotator.png]]
+
+Pressing the "Run" button will now produce an annotated summary tree.  To
+visualize this tree, start FigTree, choose File->Open, then select the file
+`h3n2.h3n2.summary.tree` using the file selection dialog. In the "Appearance"
+pane select "type" from the "Colour by" menu. Increase the line weight to at
+least 2, then select "type.prob" from the "Width by" menu. Turn on "Node bars"
+and select "height\_95%\_HPD" from the menu in the corresponding pane. Lastly,
+check the "Legend" check-box and select "type" from the menu in the
+corresponding pane to produce something like the following:
+
+[[images/FigTree.png]]
+
+Here we have a full consensus tree annotated by the locations at coalescence
+nodes and showing node height uncertainty, with the widths of the edges
+representing how certain we can be of the location estimate at each point on
+the tree. This is a much more comprehensive summary of the phylogenetic side of
+our analysis.
 
 # Final notes
 
@@ -335,9 +367,9 @@ Over the course of this tutorial we have learned how to
 1. install the MultiTypeTree package,
 2. put together a structured coalescent analysis using BEAUti,
 3. run the analysis using BEAST, and
-4. view the results using Tracer and FigTree.
+4. process and view the results using Tracer, IcyTree, TreeAnnotator and FigTree.
 
-Before finishing, there are a couple of important points that need to be made.
+Before finishing, there are three important points that need to be made.
 The first of these is simply this:
 
     Estimating migration rates is _hard_ - be prepared to wait
@@ -363,3 +395,17 @@ For quantitative purposes it is much better to look only at the marginal
 distributions of parameters such as those present in the parameter log file.
 One can also compute additional summary statistics from the tree log file using
 the TreeLogAnalyser utility that is distributed with BEAST.
+
+The final point is the following:
+
+    The summary tree produced by TreeAnnotator ignores migration histories on
+    the tree edges.
+
+This means that while the movement between types may seem very infrequent on
+the summary tree, it may in fact be extremely rapid.  Thus while the summary
+tree is a useful picture of our analysis results, it is still important to look
+at the estimated MAP tree or to browse through the tree log file to get a
+better picture of what is going on.  (Total migration event counts are also
+recorded in the parameter log file: posterior estimates for those counts give a
+much better picture of how rapidly individuals in the population are moving
+around.)
