@@ -65,20 +65,19 @@ region from which it was sampled, and the third is the time at which it was
 sampled measured in calendar years or fractions thereof.  (The ellipses are not
 in the file, but are used here to indicate that sequence has been truncated.)
 
+In this tutorial we will be using the influenza sequence data which is
+distributed with MultiTypeTree.  To make this easy to find, open the *File*
+menu and select *Set working dir*.  Then, from the submenu that appears, select
+*MultiTypeTree*.
+[[images/SetWD.png]]
 
-To load this file, open the *File* menu and select *Import alignment*.  This
+(This step is not required when loading your own data.)
+
+To load the file, open the *File* menu and select *Import alignment*.  This
 will open a file selection dialog box.  The example influenza sequence data
-file is named `h3n2.fna` and can be found in the following directory:
-
-    `PREFIX/2.3/MultiTypeTree/examples/`
-
-where PREFIX depends on your platform:
-
-* For Linux, PREFIX is `$HOME/.beast`
-* For Mac OS X, PREFIX is `$HOME/Library/Application Support/BEAST`
-* For Windows, PREFIX is `$HOME\BEAST`
-
-In all cases, `$HOME` refers to your home directory.
+file is named `h3n2.fna`.  Assuming you have followed the previous step to set
+the working directory, this can be found in the `examples/` directory shown
+when the file selection dialog box loads.
 
 Once this file is loaded, your BEAUti screen should look something like the following:
 [[images/SeqsLoaded.png]]
