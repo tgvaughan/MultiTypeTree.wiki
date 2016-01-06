@@ -73,7 +73,7 @@ menu and select *Set working dir*.  Then, from the submenu that appears, select
 
 (This step is not required when loading your own data.)
 
-To load the file, open the *File* menu and select *Import alignment*.  This
+To load the file, open the *File* menu and select *Add alignment*.  This
 will open a file selection dialog box.  The example influenza sequence data
 file is named `h3n2.fna`.  Assuming you have followed the previous step to set
 the working directory, this can be found in the `examples/` directory shown
