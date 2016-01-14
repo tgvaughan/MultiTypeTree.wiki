@@ -266,7 +266,6 @@ be 1 -> HongKong, 2 -> NewZealand and 3 -> USA.
 We again use [Tracer](http://tree.bio.ed.ac.uk/software/tracer/) to view the
 parameter log file in exactly the same manner as for the MultiTypeTree tutorial.
 
-[[images_tutorial2/tracer_clockrate.png]]
 
 Note firstly that the posterior ESS is very small (even when all 10 million
 steps are completed).  Looking at the other parameters, it seems as though this
@@ -278,6 +277,25 @@ slow mixing - a suspicion that is supported by the fact that the mean clock
 rate here is very similar to the clock rate estimated from the previous
 tutorial.
 
+[[images_tutorial2/tracer_clockrate.png]]
+
+Secondly, consider the marginal posteriors of the three sub-population sizes.
+Note that the population sizes are refered to as popSizes.t:h3n21,
+popSizes.t:h3n22 and popSizes.t:h3n23 - the final integer representing the
+index into the alphabetically ordered list of deme names.  Hence the first is
+HongKong (black distribution), the second is NewZealand (blue distribution) and the third is
+USA (red distribution).
+
 [[images_tutorial2/tracer_subpops.png]]
 
-Secondly, consider the three sub-population sizes. 
+These distributions look very similar to the marginal densities we saw from the
+MultiTypeTree analysis.  Close inspection reveals however that the BASTA
+population sizes are greater by a factor of 2 than the MultiTypeTree sizes.
+This is no cause for concern, but simply due to BASTA and MultiTypeTree using
+definitions of the population size parameter that differ by this factor.  What
+is important is that once this factor is taken into account, the two sets of
+distributions should overlap nicely.
+
+Determining whether this is true is not possible in Tracer due to the different
+order and number of elements that appear in the MultiTypeTree and BASTER log
+files. Instead, we will do this in R.
