@@ -96,4 +96,19 @@ In the second line, change the tag name `migrationModel` to
 
 ## Updating the operators
 
+Further on in the file, you should find a list of `<operator>` elements.
+Delete all of these from the first (with the attribute `id="STX.t:h3n2`) to the
+end of the element with the attribute `id="MTTUpDown.t:h3n2`, inclusive.
+
+In place of these operators, add the following lines:
+
+```xml
+<operator spec='TypedSubtreeExchangeVolz' id='STX' weight="10" multiTypeTree="@Tree.t:h3n2" migrationModel="@migModel.t:h3n2"/>
+<operator spec="TypedWilsonBaldingVolz" id="TWB" weight="10" multiTypeTree="@Tree.t:h3n2" migrationModel="@migModel.t:h3n2" alpha="0.2"/>
+<operator spec="MultiTypeUniformVolz" id="MTU" weight="10" multiTypeTree="@Tree.t:h3n2" includeRoot="true" rootScaleFactor="0.9"/>
+<operator spec="MultiTypeTreeScaleVolz" id="MTTS2" weight="10" multiTypeTree="@Tree.t:h3n2" scaleFactor="0.98" useOldTreeScaler="true"/>
+```
+
+## Updating the loggers
+
 # Analyzing the results
