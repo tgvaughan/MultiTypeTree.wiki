@@ -44,10 +44,31 @@ TextEdit under OS X), but by googling [text editor](https://www.google.co.nz/sea
 able to find something for your system that includes slightly fancier features
 but hugely useful such as syntax highlighting and automatic indenting.
 
-## Updating the migration model
+## Updating the tree and the migration model
 
-Search the XML file for the `<state>` tag.  This begins on a line starting with
+Search the XML file for the `<state>` element.  This begins on a line starting
+with the opening tag
 
 ```xml
     <state id="state" storeEvery="5000">
 ```
+
+This is the section of the XML that defines the objects and parameters
+(generally known as `StateNodes` in BEAST 2 nomenclature) that are to be
+inferred. The first of these is the tree, whose definition starts just below
+the opening of the `<state>` element:
+
+```xml
+<stateNode id="Tree.t:h3n2" spec="beast.evolution.tree.StructuredCoalescentMultiTypeTree">
+    <migrationModel id="migModelInit.t:h3n2" spec="beast.evolution.tree.MigrationModel">
+        <parameter id="RealParameter.0" dimension="6" estimate="false" name="rateMatrix">1.0 1.0 1.0 1.0 1.0 1.0</parameter>
+        <parameter id="RealParameter.01" dimension="3" estimate="false" name="popSizes">1.0 1.0 1.0</parameter>
+    </migrationModel>
+    ...
+```
+
+The first changes we need to make are to replace
+`StructuredCaolescentMultiTypeTree` with
+`StructuredCoalescentMultiTypeTreeVolz` on the first line and to replace all
+ocurrences of `migrationModel` and `MigrationModel` with `migrationModelVolz`
+and `MigrationModelVolz`, respectively.
