@@ -36,13 +36,15 @@ As part of the last tutorial, you generated a BEAST 2 XML file named
 your favourite text editor. All subsequent edits will be done to this file.
 
 **WARNING:** Microsoft Word is _not_ a text editor in the sense that I mean
-here. Instead, I am referring to software that edits and writes plain ASCII or
-UTF-8 text.  Unless you're running something very interesting indeed, you
-will almost certainly have such a program already installed on your system
-(e.g. Notepad under Windows, nano or vi under GNU/Linux, the plain text mode of
-TextEdit under OS X), but by googling [text editor](https://www.google.co.nz/search?q=text+editor) you should be easily
-able to find something for your system that includes slightly fancier features
-but hugely useful such as syntax highlighting and automatic indenting.
+here. Instead, I am referring to software that reads and writes plain ASCII or
+UTF-8 text.  Unless you're running something very interesting indeed, you will
+almost certainly have such a program already installed on your system (e.g.
+Notepad under Windows, nano or vi under GNU/Linux, the plain text mode of
+TextEdit under OS X). In any case, by googling
+[text editor](https://www.google.co.nz/search?q=text+editor)
+you should be easily able to find something for your system that includes
+slightly fancier but hugely useful features such as syntax highlighting and
+automatic indenting.
 
 ## Updating the tree
 
@@ -142,17 +144,20 @@ Finally, delete the last two `<logger>` elements which have attributes
 these loggers span 3 lines - you should therefore have deleted 6 lines in this
 step.
 
-## Running the analysis
+# Running the analysis
 
 Once you've finished updating the XML, you can run it in exactly the same way
-as you would run any other BEAST 2 XML. Be warned, however, that you are very
-likely to have BEAST exit with an error the first time you do this. This is
-because BEAST, like most software that uses text files as input, expects its
-syntax rules to be strictly obeyed.  During the course of editing the XML, it's
-highly likely that at least one minor error has crept in. Therefore, if (when!)
-this error occurs, pay close attention to what the error says - it will give
-you some hints as to what the error is and where to look in the file for the
-error.
+as you would run any other BEAST 2 XML.
+
+## Debugging errors
+
+Be warned that you are very likely to have BEAST exit with an error the first
+time you run your new XML. This is because BEAST, like most software that uses text
+files as input, expects its syntax rules to be strictly obeyed.  During the
+course of editing the XML, it's highly likely that at least one minor error has
+crept in. Therefore, if (when!) this error occurs, pay close attention to what
+the error says - it will give you some hints as to what the error is and where
+to look in the file for the error.
 
 For example, consider the following BEAST output (for brevity, only the final
 few lines are printed):
@@ -197,8 +202,8 @@ including keywords, to the right of the opening quote for the `spec` attribute
 is coloured blue.  This is because the value of the spec attribute starts with
 a single quote character `'` but is incorrectly terminated by a double quote
 `"`.  XML requires an attribute value to be terminated by the same kind of
-quote that it starts with, so it continues to treat the rest of that line and
-the next as part of the value of `spec` - hence the error.
+quote that it starts with, so the parser continues to treat the rest of that
+line and the next as part of the value of `spec` - hence the error.
 
 Another example might be the following output (again truncated for brevity):
 
@@ -225,4 +230,21 @@ error. By doing this we see that we've typed `multitypetre` instead of
 Of course the errors you see will be different, but hopefully these examples
 have given you some idea as to how these can be solved.
 
+## Running time
+
+Because we're using the same number of iterations we set up for the
+MultiTypeTree analysis and BASTA seems to require more time per iteration than
+MultiTypeTree, it will take quite a few hours for the BEAST run to terminate.
+Note that it is important to distinguish between iterations per unit time and
+the amount of time required to achieve a particular ESS.  Although the BASTA
+algorithm produces fewer iterations per unit time, its direct integration over
+the migration histories means that it is much faster at producing large ESS
+values, particularly when more than two or three demes are involved.
+
+This slow runtime shouldn't worry us too much for the tutorial either, as the
+tools used to visualize and summarize BEAST analyses work perfectly well on
+incomplete output files. Therefore, let the analysis run for as much time as
+you can spare, then continue with the remainder of this tutorial.
+
 # Analyzing the results
+
