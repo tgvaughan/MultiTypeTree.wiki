@@ -2,7 +2,11 @@
 
 Nicola De Maio and colleagues have developed and implemented an an extremely
 useful approximation to the full coalescent and implemented it as a BEAST 2
-package named BASTA. The approximation allows BASTA to avoid sampling
+package named BASTA. (Read
+[the paper](http://dx.doi.org/10.1371/journal.pgen.1005421)
+and visit the
+[web page](https://bitbucket.org/nicofmay/basta-bayesian-structured-coalescent-approximation).
+The approximation allows BASTA to avoid sampling
 individual migration histories, which can dramatically speed up the analysis -
 particularly large numbers of demes are involved.  This tutorial outlines a
 procedure for modifying the XML file for a MultiTypeTree analysis generated
