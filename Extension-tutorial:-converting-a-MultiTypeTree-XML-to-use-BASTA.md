@@ -248,3 +248,16 @@ you can spare, then continue with the remainder of this tutorial.
 
 # Analyzing the results
 
+Like the MultiTypeTree analysis, the results of the BASTA analysis consist of:
+
+1. The parameter log, written to the file `h3n2_BASTA.log`, and
+2. The tree log, which is written to `h3n2_BASTA.h3n2.trees`.
+
+Unlike the MultiTypeTree analysis, no `.map.trees` or `.typedNode.trees` files are produced.
+
+## Parameter log file analysis
+
+We again use [Tracer](http://tree.bio.ed.ac.uk/software/tracer/) to view the
+parameter log file in exactly the same manner as for the MultiTypeTree tutorial.
+
+[[images_tutorial2/tracer.png]]
