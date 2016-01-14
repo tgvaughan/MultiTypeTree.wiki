@@ -28,7 +28,7 @@ You can easily install this package via BEAUti's package manager.  To do this, f
 
 [[images_tutorial/PackageManager.png]]
 
-4. **Restart BEAUti.**  This is very important.  Strange behaviour will result if you do not restart the program.
+Finally, **restart BEAUti.**  This is very important.  Strange behaviour will result if you do not restart the program.
 
 # Setting up the analysis using BEAUti
 

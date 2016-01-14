@@ -1,3 +1,5 @@
+# Introduction 
+
 Nicola De Maio and colleagues have developed and implemented an an extremely
 useful approximation to the full coalescent and implemented it as a BEAST 2
 package named BASTA. The approximation allows BASTA to avoid sampling
@@ -11,10 +13,29 @@ using BEAUti so that the BASTA package is used instead.
 generated during the course of the previous one, so it is absolutely essential
 that you complete the Beginner's Tutorial first.**
 
-# Installing BASTA
+## Software Requirements
+
+This tutorial has exactly the same software requirements as the [[Beginner's Tutorial|Beginner's-Tutorial]].
+
+## Installing BASTA
 
 As for MultiTypeTree, installation of BASTA is accomplished via BEAUti's
-package manager.  Simply start BEAUti, select File->"Manage packages", find and
-select BASTA in the table, then click Install/Update.
+package manager.  Simply start BEAUti, then select File->"Manage Packages". Now
+find and select BASTA in the table, then click Install/Upgrade:
 
 [[images_tutorial2/install_basta.png]]
+
+# Modifying the XML
+
+As part of the last tutorial, you generated a BEAST 2 XML file named
+`h3n2.xml`. Create a copy of this file named `h3n2_BASTA.xml` and open it using
+your favourite text editor.
+
+**WARNING:** Microsoft Word is _not_ a text editor in the sense that I mean
+here. Instead, I am referring to software that edits and writes plain ASCII or
+Unicode text.  Unless you're running something very interesting indeed, you
+will almost certainly have such a program already installed on your system
+(e.g. Notepad under windows), but by googling
+[text editor](https://www.google.co.nz/search?q=text+editor)
+you should be easily able to find something for your system that includes
+slightly fancier features such as syntax highlighting.
