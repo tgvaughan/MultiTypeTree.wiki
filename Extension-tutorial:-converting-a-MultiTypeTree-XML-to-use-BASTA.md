@@ -80,9 +80,20 @@ the following `<distribution>` element which defines the approximate structured
 coalescent tree prior:
 
 ```xml
-<distribution id="structuredCoalescent.t:h3n2" spec="StructuredCoalescentTreeDensityVolz" multiTypeTreeVolz="@Tree.t:h3n2">
-    <migrationModelVolz id="migModel.t:h3n2" spec="MigrationModelVolz" popSizes="@popSizes.t:h3n2" rateMatrix="@rateMatrix.t:h3n2"/>
+<distribution id="structuredCoalescent.t:h3n2" spec="multitypetree.distributions.StructuredCoalescentTreeDensity" multiTypeTree="@Tree.t:h3n2">
+    <migrationModel id="migModel.t:h3n2" spec="beast.evolution.tree.MigrationModel" popSizes="@popSizes.t:h3n2" rateMatrix="@rateMatrix.t:h3n2"/>
 </distribution>
 ```
+
+In the first line, change
+`multitypetree.distributions.StructuredCoalescentTreeDensity` to
+`multitypetreeVolz.distributions.StructuredCoalescentTreeDensityVolz` and the
+attribute name `multiTypeTree` to `multiTypeTreeVolz`.
+
+In the second line, change the tag name `migrationModel` to
+`migrationModelVolz` and replace `beast.evolution.tree.MigrationModel` with
+`beast.evolution.tree.MigrationModelVolz`.
+
+## Updating the operators
 
 # Analyzing the results
