@@ -266,6 +266,18 @@ be 1 -> HongKong, 2 -> NewZealand and 3 -> USA.
 We again use [Tracer](http://tree.bio.ed.ac.uk/software/tracer/) to view the
 parameter log file in exactly the same manner as for the MultiTypeTree tutorial.
 
-[[images_tutorial2/tracer.png]]
+[[images_tutorial2/tracer_clockrate.png]]
 
-Note firstly that
+Note firstly that the posterior ESS is very small (even when all 10 million
+steps are completed).  Looking at the other parameters, it seems as though this
+is driven by the rate parameter. All of the other parameters (with the
+exception of the tree length, which is tightly correlated with the clock rate)
+have satisfactory ESS values. Additionally, looking at the trace for the clock
+rate it appears that we have actually converged and that the low ESS is due to
+slow mixing - a suspicion that is supported by the fact that the mean clock
+rate here is very similar to the clock rate estimated from the previous
+tutorial.
+
+[[images_tutorial2/tracer_subpops.png]]
+
+Secondly, consider the three sub-population sizes. 
