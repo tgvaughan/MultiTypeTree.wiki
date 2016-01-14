@@ -26,7 +26,7 @@ You can easily install this package via BEAUti's package manager.  To do this, f
 2. From the *File* menu, select *Manage packages*.
 3. Find "MultiTypeTree" in the list of packages shown, select it and then click "Install/Upgrade":
 
-[[images/PackageManager.png]]
+[[images_tutorial/PackageManager.png]]
 
 4. **Restart BEAUti.**  This is very important.  Strange behaviour will result if you do not restart the program.
 
@@ -35,7 +35,7 @@ You can easily install this package via BEAUti's package manager.  To do this, f
 ## Loading the Template
 
 From the *File* menu, select *Template* and then choose *MultiTypeTree*:
-[[images/MultiTypeTreeTemplate.png]]
+[[images_tutorial/MultiTypeTreeTemplate.png]]
 
 ## Loading the data
 
@@ -69,7 +69,7 @@ In this tutorial we will be using the influenza sequence data which is
 distributed with MultiTypeTree.  To make this easy to find, open the *File*
 menu and select *Set working dir*.  Then, from the submenu that appears, select
 *MultiTypeTree*.
-[[images/SetWD.png]]
+[[images_tutorial/SetWD.png]]
 
 (This step is not required when loading your own data.)
 
@@ -80,7 +80,7 @@ the working directory, this can be found in the `examples/` directory shown
 when the file selection dialog box loads.
 
 Once this file is loaded, your BEAUti screen should look something like the following:
-[[images/SeqsLoaded.png]]
+[[images_tutorial/SeqsLoaded.png]]
 
 ## Setting up dates
 
@@ -96,14 +96,14 @@ Once the data is loaded, the next step is to specify the times at which the sequ
    button and select "after last" from the drop-down menu. (Note that the
    underscore character is already chosen as the delimiter.)
 
-[[images/TipDates.png]]
+[[images_tutorial/TipDates.png]]
 
 After clicking "OK" you should find that the tip date table is populated with
 times that match those in the sequence headers, and that the last column of the
 table contains "heights" (times before most recent sample) calculated from the
 times:
 
-[[images/TipDates2.png]]
+[[images_tutorial/TipDates2.png]]
 
 ## Setting up locations
 
@@ -120,12 +120,12 @@ to set the sample times:
    radio button and select group 2 from the drop-down menu.  (Note again that the
    underscore character is already chosen as the delimiter.)
 
-[[images/TipLocations.png]]
+[[images_tutorial/TipLocations.png]]
 
 After clicking "OK" you should find that the tip location table is populated
 with locations that match those in the sequence headers, as follows:
 
-[[images/TipLocations2.png]]
+[[images_tutorial/TipLocations2.png]]
 
 ## Substitution model
 
@@ -139,7 +139,7 @@ proportion of invariant sites. To configure this in BEAUti:
 
 The BEAUti panel should now look like the following:
 
-[[images/SiteModel.png]]
+[[images_tutorial/SiteModel.png]]
 
 Note that the unchecked estimate box next to the CT rate is important to
 maintain identifiability.  (All the other transition rates can be considered
@@ -177,7 +177,7 @@ part of setting up this analysis.
 
 With the parameter priors de-expanded, the panel should finally appear as below:
 
-[[images/Priors.png]]
+[[images_tutorial/Priors.png]]
 
 ## MCMC Settings
 
@@ -197,7 +197,7 @@ also determines the fraction of trees that will be assessed as MAP tree
 candidates.  The default value therefore causes only 1 tree in every 10000 to
 be considered for this position:
 
-[[images/MAPTreeLogger.png]]
+[[images_tutorial/MAPTreeLogger.png]]
 
 Using smaller sampling periods will improve the accuracy of the MAP estimate at
 the expense of increased time spent writing trees to disk and increased log
@@ -214,7 +214,7 @@ At this point we have fully specified our analysis in BEAUti.  To actually run
 it, we need to save the model to an XML file and then run BEAST on that file.
 To save the model, simply select *Save* from the *File* menu:
 
-[[images/FileSave.png]]
+[[images_tutorial/FileSave.png]]
 
 Then enter a useful filename.  For this analysis, something like "h3n2" will
 suffice.  BEAUti will automatically append ".xml" to the file name you specify.
@@ -267,7 +267,7 @@ population size traces and choosing the "Marginal prob distribution" panel
 results in the following useful comparison between the sampled population size
 marginal posterior distributions:
 
-[[images/Tracer.png]]
+[[images_tutorial/Tracer.png]]
 
 Observe that the effective sample size (ESS) estimates in the above figure are
 still very low, even after all 10 million steps have been taken. This is
@@ -314,7 +314,7 @@ and "Display axis" from the same menu.
 The following shows the final tree of `h3n2.h3n2.map.log` in IcyTree, which
 represents our sampled estimate of the MAP multi-type tree:
 
-[[images/IcyTree.png]]
+[[images_tutorial/IcyTree.png]]
 
 While IcyTree is useful for rapidly visualizing the results of an analysis, it
 is not nearly as feature-rich as FigTree and not as capable for producing
@@ -340,7 +340,7 @@ simply load TreeAnnotator and select the `h3n2.h3n2.typedNode.trees` file as
 the input file and `h3n2.h3n2.summary.tree` as the output file.  Select "Mean
 heights" from the "Node heights" menu and set the burn-in percentage to 10:
 
-[[images/TreeAnnotator.png]]
+[[images_tutorial/TreeAnnotator.png]]
 
 Pressing the "Run" button will now produce an annotated summary tree.  To
 visualize this tree, start FigTree, choose File->Open, then select the file
@@ -351,7 +351,7 @@ and select "height\_95%\_HPD" from the menu in the corresponding pane. Lastly,
 check the "Legend" check-box and select "type" from the menu in the
 corresponding pane to produce something like the following:
 
-[[images/FigTree.png]]
+[[images_tutorial/FigTree.png]]
 
 Here we have a full consensus tree annotated by the locations at coalescence
 nodes and showing node height uncertainty, with the widths of the edges
