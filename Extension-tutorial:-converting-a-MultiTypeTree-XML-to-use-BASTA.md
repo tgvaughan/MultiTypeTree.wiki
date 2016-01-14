@@ -37,7 +37,7 @@ your favourite text editor. All subsequent edits will be done to this file.
 
 **WARNING:** Microsoft Word is _not_ a text editor in the sense that I mean
 here. Instead, I am referring to software that edits and writes plain ASCII or
-Unicode text.  Unless you're running something very interesting indeed, you
+UTF-8 text.  Unless you're running something very interesting indeed, you
 will almost certainly have such a program already installed on your system
 (e.g. Notepad under Windows, nano or vi under GNU/Linux, the plain text mode of
 TextEdit under OS X), but by googling [text editor](https://www.google.co.nz/search?q=text+editor) you should be easily
@@ -103,12 +103,124 @@ end of the element with the attribute `id="MTTUpDown.t:h3n2`, inclusive.
 In place of these operators, add the following lines:
 
 ```xml
-<operator spec='TypedSubtreeExchangeVolz' id='STX' weight="10" multiTypeTree="@Tree.t:h3n2" migrationModel="@migModel.t:h3n2"/>
-<operator spec="TypedWilsonBaldingVolz" id="TWB" weight="10" multiTypeTree="@Tree.t:h3n2" migrationModel="@migModel.t:h3n2" alpha="0.2"/>
-<operator spec="MultiTypeUniformVolz" id="MTU" weight="10" multiTypeTree="@Tree.t:h3n2" includeRoot="true" rootScaleFactor="0.9"/>
-<operator spec="MultiTypeTreeScaleVolz" id="MTTS2" weight="10" multiTypeTree="@Tree.t:h3n2" scaleFactor="0.98" useOldTreeScaler="true"/>
+<operator spec='multitypetreeVolz.operators.TypedSubtreeExchangeVolz' id='STX'
+    weight="10" multiTypeTree="@Tree.t:h3n2" migrationModel="@migModel.t:h3n2"/>
+<operator spec="multitypetreeVolz.operators.TypedWilsonBaldingVolz" id="TWB"
+    weight="10" multiTypeTree="@Tree.t:h3n2" migrationModel="@migModel.t:h3n2" alpha="0.2"/>
+<operator spec="multitypetreeVolz.operators.MultiTypeUniformVolz" id="MTU"
+    weight="10" multiTypeTree="@Tree.t:h3n2" includeRoot="true" rootScaleFactor="0.9"/>
+<operator spec="multitypetreeVolz.operators.MultiTypeTreeScaleVolz" id="MTTS2"
+    weight="10" multiTypeTree="@Tree.t:h3n2" scaleFactor="0.98" useOldTreeScaler="true"/>
 ```
 
 ## Updating the loggers
+
+We now need to modify some of the lines which tell BEAST how to write the
+output to disk. These are the `<logger>` elements that immediately follow the
+final `<operator>` element.
+
+To do this, find and delete the four lines contained within the first `<logger>`
+element that have attributes `id="nodeTypeCounts.t:h3n2`,
+`id="changeCounts.t:h3n2"`, `id="rootTypeLogger.t:h3n2` and
+`id="migModelLogger.t:h3n2"`. In their place, add the following lines:
+
+```xml
+<log id="rootTypeLogger.t:h3n2" spec="multitypetreeVolz.util.TreeRootTypeLoggerVolz"
+    structuredCoalescentTreeDensityVolz="@structuredCoalescent.t:h3n2"/>
+<log id="changeCounts.t:h3n2" spec="multitypetreeVolz.util.MigrationCountsLoggerVolz"
+    density="@structuredCoalescent.t:h3n2"/>
+<log idref="popSizes.t:h3n2"/>
+<log idref="rateMatrix.t:h3n2"/>
+```
+
+Then, in the third `<logger>` element (which has `id="treelog.t:h3n2"`),
+replace `<log idref="Tree.t:h3n2"/>` with `<log
+idref="structuredCoalescent.t:h3n2"/>`.
+
+Finally, delete the last two `<logger>` elements which have attributes
+`id="maptreelog.t:h3n2"` and `id="typednodetreelog.t:h3n2"`. Note that each of
+these loggers span 3 lines - you should therefore have deleted 6 lines in this
+step.
+
+## Running the analysis
+
+Once you've finished updating the XML, you can run it in exactly the same way
+as you would run any other BEAST 2 XML. Be warned, however, that you are very
+likely to have BEAST exit with an error the first time you do this. This is
+because BEAST, like most software that uses text files as input, expects its
+syntax rules to be strictly obeyed.  During the course of editing the XML, it's
+highly likely that at least one minor error has crept in. Therefore, if (when!)
+this error occurs, pay close attention to what the error says - it will give
+you some hints as to what the error is and where to look in the file for the
+error.
+
+For example, consider the following BEAST output (for brevity, only the final
+few lines are printed):
+
+```
+File: h3n2_BASTA.xml seed: 1452739825706 threads: 1
+Loading package bacter v1.0.0-pre6
+Loading package BEASTLabs v1.3.0
+Loading package BASTA v2.1.0
+Loading package MODEL-SELECTION v1.1.0
+Loading package MASTER v4.1.3
+Loading package MultiTypeTree v5.4.0
+Loading package SNAPP v1.2.5
+Loading package EpiInf v1.0.0
+Loading package BDSKY v1.2.2
+Loading package BEAST_CLASSIC v1.2.0
+[Fatal Error] h3n2_BASTA.xml:469:14: The value of attribute "spec" associated with an element type "log" must not contain the '<' character.
+org.xml.sax.SAXParseException; systemId: file:/home/tvaughan/.beast/2.3/MultiTypeTree/examples/tmp/h3n2_BASTA.xml; lineNumber: 469; columnNumber: 14; The value of attribute "spec" associated with an element type "log" must not contain the '<' character.
+        at com.sun.org.apache.xerces.internal.parsers.DOMParser.parse(DOMParser.java:257)
+        at com.sun.org.apache.xerces.internal.jaxp.DocumentBuilderImpl.parse(DocumentBuilderImpl.java:339)
+        at javax.xml.parsers.DocumentBuilder.parse(DocumentBuilder.java:205)
+        at beast.util.XMLParser.parseFile(Unknown Source)
+        at beast.app.BeastMCMC.parseArgs(Unknown Source)
+        at beast.app.beastapp.BeastMain.main(Unknown Source)
+        at beast.app.beastapp.BeastLauncher.main(Unknown Source)
+```
+
+The line starting with `[Fatal Error]` is the first sign that something has
+gone wrong.  The next line starts with `org.xml.sax.SAXParseException`. This
+indicates that this is an XML parsing error: the problem is that our file does
+not follow standard XML rules for some reason. This line also indicates that
+the problem first became obvious on line 469, column 14. The complaint is that
+the parser did not expect to see the character `<` at this point. Why not?
+Looking again at the error, it seems to be suggesting that this `<` is
+appearing in the value of a `spec` attribute. How could this be? Looking closely in the file at the line immediately above (468) we see:
+```xml
+<log id="treeLength.t:h3n2" spec='multitypetree.util.TreeLengthLogger" tree="@Tree.t:h3n2"/>
+
+``` The syntax highlighting here clearly displays the error: the value of the
+spec attribute starts with a single quote character `'` but is incorrectly
+terminated by a double quote `"`.  XML requires an attribute value to be
+terminated by the same kind of quote that it starts with, so it continues to
+treat the rest of that line and the next as part of the value of `spec` - hence
+the error.
+
+Another example might be the following output (again truncated for brevity):
+
+```
+Error 122 parsing the xml input file
+
+Cannot create class: multitypetre.util.TreeLengthLogger. Class could not be found. Did you mean snap.TreeLengthLogger?
+
+Error detected about here:
+  <beast>
+      <run id='mcmc' spec='MCMC'>
+          <logger id='tracelog'>
+              <log id='treeLength.t:h3n2' spec='multitypetre.util.TreeLengthLogger'>
+
+```
+
+Here BEAST is complaining that it doesn't recognise a name specified in the
+XML, specifically `multitypetre.util.TreeLengthLogger`. Helpfully it tries to
+guess what you might have meant: `snap.TreeLengthLogger`.  However, in this
+case the guess is way off.  Again, the trick is to look very carefully at the
+error. By doing this we see that we've typed `multitypetre` instead of
+`multitypetree` - the missing 'e' is the culprit!
+
+Of course the errors you see will be different, but hopefully these examples
+have given you some idea as to how these can be solved.
 
 # Analyzing the results
