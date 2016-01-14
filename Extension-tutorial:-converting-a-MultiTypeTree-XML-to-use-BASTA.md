@@ -44,7 +44,7 @@ TextEdit under OS X), but by googling [text editor](https://www.google.co.nz/sea
 able to find something for your system that includes slightly fancier features
 but hugely useful such as syntax highlighting and automatic indenting.
 
-## Updating the tree and the migration model
+## Updating the tree
 
 Search the XML file for the `<state>` element.  This begins on a line starting
 with the opening tag
@@ -69,6 +69,20 @@ the opening of the `<state>` element:
 
 The first changes we need to make are to replace
 `StructuredCaolescentMultiTypeTree` with
-`StructuredCoalescentMultiTypeTreeVolz` on the first line and to replace all
-ocurrences of `migrationModel` and `MigrationModel` with `migrationModelVolz`
-and `MigrationModelVolz`, respectively.
+`StructuredCoalescentMultiTypeTreeVolz` on the first line and on the remaining
+lines to replace all ocurrences of `migrationModel` and `MigrationModel` with
+`migrationModelVolz` and `MigrationModelVolz`, respectively.
+
+## Updating the tree prior
+
+Next, search the XML file for "structuredCoalescent".  That should take you to
+the following `<distribution>` element which defines the approximate structured
+coalescent tree prior:
+
+```xml
+<distribution id="structuredCoalescent.t:h3n2" spec="StructuredCoalescentTreeDensityVolz" multiTypeTreeVolz="@Tree.t:h3n2">
+    <migrationModelVolz id="migModel.t:h3n2" spec="MigrationModelVolz" popSizes="@popSizes.t:h3n2" rateMatrix="@rateMatrix.t:h3n2"/>
+</distribution>
+```
+
+# Analyzing the results
