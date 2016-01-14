@@ -191,7 +191,8 @@ appearing in the value of a `spec` attribute. How could this be? Looking closely
 ```xml
 <log id="treeLength.t:h3n2" spec='multitypetree.util.TreeLengthLogger" tree="@Tree.t:h3n2"/>
 
-``` The syntax highlighting here clearly displays the error: the value of the
+```
+The syntax highlighting here clearly displays the error: the value of the
 spec attribute starts with a single quote character `'` but is incorrectly
 terminated by a double quote `"`.  XML requires an attribute value to be
 terminated by the same kind of quote that it starts with, so it continues to
