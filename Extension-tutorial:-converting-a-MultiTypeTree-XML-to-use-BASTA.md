@@ -255,9 +255,17 @@ Like the MultiTypeTree analysis, the results of the BASTA analysis consist of:
 
 Unlike the MultiTypeTree analysis, no `.map.trees` or `.typedNode.trees` files are produced.
 
+One thing to keep in mind is that BASTA does not use the original deme labels
+in the output, but instead uses integers corresponding to the position in the
+alphabetically/lexographically ordered list of these labels. In our case the
+(sorted) original labels were HongKong, NewZealand and USA, so the mapping will
+be 1 -> HongKong, 2 -> NewZealand and 3 -> USA.
+
 ## Parameter log file analysis
 
 We again use [Tracer](http://tree.bio.ed.ac.uk/software/tracer/) to view the
 parameter log file in exactly the same manner as for the MultiTypeTree tutorial.
 
 [[images_tutorial2/tracer.png]]
+
+Note firstly that
