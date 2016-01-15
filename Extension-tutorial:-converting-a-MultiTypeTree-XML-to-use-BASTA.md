@@ -324,3 +324,44 @@ Note that we have divided the population sizes reported by BASTA by 2 for the
 purposes of comparison.  This should produce a figure similar to the following:
 
 [[images_tutorial2/popSize_compare.png]]
+
+Thus we confirm that the population sizes inferred by BASTA are in agreement
+with those inferred by the MultiTypeTree analysis.
+
+## Tree file analysis
+
+The tree log file produced by BASTA is named `h3n2_BASTA.h3n2.trees`.
+The raw trees it contains can easily be viewed using
+[IcyTree](http://tgvaughan.github.io/icytree):
+
+[[images_tutorial2/tree_posterior_sample.png]]
+
+Notice that while the edges are annotated with their locations, there are no
+location changes appearing along edges. Since BASTA integrates over the
+migration histories internally, the tree log file `h3n2_BASTA.h3n2.trees`
+produced by the analysis is similar to the `h3n2.h3n2.typedNode.log` file
+produced by the MultiTypeTree analysis, in that it only contains information
+regarding the location of lineages at the internal coalescent nodes.  This
+means that we can analyze this file directly using TreeAnnotator to produce a
+summary tree.
+
+To do this, open TreeAnnotator again and select `h3n2_BASTA.h3n2.trees` as the
+input file and choose `h3n2_BASTA.summary.tree` as the output file. Also set
+the burn-in fraction to 10% and select "Mean heights" from the drop-down menu
+to the right of "Node heights".  Then press Run.
+
+[[images_tutorial2/treeannotator.png]]
+
+Again open [IcyTree](http://tgvaughan.github.io/icytree) (in Google Chrome or
+Mozilla Firefox), open the File menu and select "Load from file". Then choose
+the summary tree using the file selector dialog. This will display the summary
+tree in black and white.  To show the locations as edge colours, open the Style
+menu and select "Colour edges by" and choose "location" from the menu that
+appears. Also, select Style->"Display axis" and Style->"Display legend".
+Finally, choose Style->"Edge opacity"->location.prob. to make edges with a low
+posterior for their location to appear increasingly transparent. (Remember,
+many of these options have keyboard shortcuts that can be found by selecting
+"Keyboard shortcuts..." from the Help menu or by simply pressing '?'.)
+This should yield the following figure.
+
+[[images_tutorial2/summary_tree.png]]
