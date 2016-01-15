@@ -355,11 +355,20 @@ to the right of "Node heights".  Then press Run.
 Again open [IcyTree](http://tgvaughan.github.io/icytree) (in Google Chrome or
 Mozilla Firefox), open the File menu and select "Load from file". Then choose
 the summary tree using the file selector dialog. This will display the summary
-tree in black and white.  To show the locations as edge colours, open the Style
+tree in black and white. Now adjust the following style options:
+
+1. To show the locations as edge colours, open the Style
 menu and select "Colour edges by" and choose "location" from the menu that
-appears. Also, select Style->"Display axis" and Style->"Display legend".
-Finally, choose Style->"Edge opacity"->location.prob. to make edges with a low
-posterior for their location to appear increasingly transparent. (Remember,
+appears.
+
+2. To display the axis and the legend, select Style->"Display axis" and Style->"Display legend".
+
+3. Choose Style->"Edge opacity"->location.prob. to make edges with a low
+posterior for their location to appear increasingly transparent.
+
+4. Finally, choose Style->"Node height error bars" and choose `height_95%_HPD`.
+
+(Remember,
 many of these options have keyboard shortcuts that can be found by selecting
 "Keyboard shortcuts..." from the Help menu or by simply pressing '?'.)
 This should yield the following figure.
