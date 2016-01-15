@@ -371,6 +371,20 @@ posterior for their location to appear increasingly transparent.
 (Remember,
 many of these options have keyboard shortcuts that can be found by selecting
 "Keyboard shortcuts..." from the Help menu or by simply pressing '?'.)
-This should yield the following figure.
+
+Once these options are set, you should see something like this:
 
 [[images_tutorial2/summary_tree.png]]
+
+Comparing this with the summary figure from the MultiTypeTree tutorial (beware
+the unfortunate colour reassignment) again suggest that BASTA's results are
+very close - indeed almost indistinguishable in this case - from those of the
+exact structed coalescent.
+
+# Final thoughts
+
+While this tutorial has explained in detail how to use BASTA as a package, it
+has not demonstrated the real strength of BASTA which lies in annalyzing data
+involving many more than 3 locations.  I encourage you to read the BASTA paper
+in full and perhaps now progress onto looking at its own documentation to get a
+deeper understanding of what it is capable of.
