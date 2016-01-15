@@ -299,3 +299,28 @@ distributions should overlap nicely.
 Determining whether this is true is not possible in Tracer due to the different
 order and number of elements that appear in the MultiTypeTree and BASTER log
 files. Instead, we will do this in R.
+
+Open R and ensure the working directory is set to a directory containing both
+the MultiTypeTree and BASTA log files from this tutorial and the last. Then,
+load the contents of the parameter log files as data frames using the following
+
+    > df <- read.table("h3n2.log", header=TRUE, sep='\t')
+    > dfb <- read.table("h3n2_BASTA.log", header=TRUE, sep='\t')
+
+Then use the following commands to produce a figure comparing the marginal densities:
+
+    > plot(density(df$migModel.t.h3n2.popSize_HongKong), xlim=c(0,3), ylim=c(0,5), col='black',
+        xlab="Population size", main="BASTA/MultiTypeTree H3N2 pop size comparison")
+    > lines(density(df$migModel.t.h3n2.popSize_NewZealand), col='blue')
+    > lines(density(df$migModel.t.h3n2.popSize_USA), col='red')
+    > lines(density(dfb$popSizes.t.h3n21/2), xlim=c(0,3), ylim=c(0,5), col='black', lty=2)
+    > lines(density(dfb$popSizes.t.h3n22/2), col='blue', lty=2)
+    > lines(density(dfb$popSizes.t.h3n23/2), col='red', lty=2)
+    > legend('topright', inset=0.05,
+        c("HongKong", "NewZealand", "USA", "MultiTypeTree", "BASTA"),
+        lty=c(1,1,1,1,2), col=c("black", "blue", "red", "grey", "grey")
+
+Note that we have divided the population sizes reported by BASTA by 2 for the
+purposes of comparison.  This should produce a figure similar to the following:
+
+[[images_tutorial2/popSize_compare.png]]
