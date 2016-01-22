@@ -307,6 +307,21 @@ load the contents of the parameter log files as data frames using the following
     > df <- read.table("h3n2.log", header=TRUE, sep='\t')
     > dfb <- read.table("h3n2_BASTA.log", header=TRUE, sep='\t')
 
+The first thing we need to do is remove a fraction of these logs to account for
+MCMC burn-in. The easiest way to do this is to define a function:
+
+    > removeBurnin <- function(df, burninFrac=0.1) {
+        n <- dim(df)[1]
+        return(df[-(1:ceiling(n*burninFrac)),])
+    }
+
+Use this function to strip 10% (or some other amount) from the head of the logs
+to allow for the burn-in period. (Use Tracer to determine whether or not this is
+a sensible choice.)
+
+    > df <- removeBurnin(df, burninFrac=0.1)
+    > dfb <- removeBurnin(dfb, burninFrac=0.1)
+
 Then use the following commands to produce a figure comparing the marginal densities:
 
     > plot(density(df$migModel.t.h3n2.popSize_HongKong), xlim=c(0,3), ylim=c(0,5), col='black',
@@ -318,7 +333,7 @@ Then use the following commands to produce a figure comparing the marginal densi
     > lines(density(dfb$popSizes.t.h3n23/2), col='red', lty=2)
     > legend('topright', inset=0.05,
         c("HongKong", "NewZealand", "USA", "MultiTypeTree", "BASTA"),
-        lty=c(1,1,1,1,2), col=c("black", "blue", "red", "grey", "grey")
+        lty=c(1,1,1,1,2), col=c("black", "blue", "red", "grey", "grey"))
 
 Note that we have divided the population sizes reported by BASTA by 2 for the
 purposes of comparison.  This should produce a figure similar to the following:
