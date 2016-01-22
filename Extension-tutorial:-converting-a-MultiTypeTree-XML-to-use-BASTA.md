@@ -8,9 +8,14 @@ and visit the
 [web page](https://bitbucket.org/nicofmay/basta-bayesian-structured-coalescent-approximation).)
 The approximation allows BASTA to avoid sampling
 individual migration histories, which can dramatically speed up the analysis -
-particularly large numbers of demes are involved.  This tutorial outlines a
+particularly large numbers of demes are involved.
+
+As BASTA is still a very new package, it does not yet allow users to set up
+analyses using the BEAUti GUI interface.  In order to use BASTA you will
+therefore need to directly edit the BEAST XML input script.  This tutorial outlines a
 procedure for modifying the XML file for a MultiTypeTree analysis generated
 using BEAUti so that the BASTA package is used instead.
+
 
 **WARNING: This is a short tutorial that follows on from the
 [[Beginner's Tutorial|Beginner's-Tutorial]].  This tutorial uses files
