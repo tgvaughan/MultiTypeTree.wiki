@@ -306,7 +306,7 @@ is important is that once this factor is taken into account, the two sets of
 distributions should overlap nicely.
 
 Determining whether this is true is not possible in Tracer due to the different
-order and number of elements that appear in the MultiTypeTree and BASTER log
+order and number of elements that appear in the MultiTypeTree and BASTA log
 files. Instead, we will do this in R.
 
 Open R and ensure the working directory is set to a directory containing both
