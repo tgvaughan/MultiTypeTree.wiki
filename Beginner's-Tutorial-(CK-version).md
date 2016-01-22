@@ -75,7 +75,7 @@ in the file, but are used here to indicate that sequence has been truncated.)
 In this tutorial we will be using the influenza sequence data which is
 distributed with MultiTypeTree.  To make this easy to find, open the *File*
 menu and select *Set working dir*.  Then, from the submenu that appears, select
-*MultiTypeTree*.
+*MultiTypeTree_rebuild*.
 [[images_tutorial_CK/SetWD.png]]
 
 (This step is not required when loading your own data.)
