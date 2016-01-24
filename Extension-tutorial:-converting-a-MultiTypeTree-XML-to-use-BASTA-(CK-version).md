@@ -150,18 +150,19 @@ step.
 
 ## Reducing the chain length
 
-BASTA seems to require more time per iteration than
-MultiTypeTree, it will take quite a few hours for the BEAST run to terminate.
-Note that it is important to distinguish between iterations per unit time and
-the amount of time required to achieve a particular ESS.  Although the BASTA
-algorithm produces fewer iterations per unit time, its direct integration over
-the migration histories means that it is much faster at producing large ESS
-values, particularly when more than two or three demes are involved.
+BASTA seems to require more time per iteration than MultiTypeTree, but BASTA in
+general requires fewer iterations to produce the same ESS values.  Our final
+step is therefore to reduce the number of steps in the MCMC chain.  To do this,
+locate the first line of the `<run>` element, which should be somewhere near
+the begining of the file and look like the following:
 
-This slow runtime shouldn't worry us too much for the tutorial either, as the
-tools used to visualize and summarize BEAST analyses work perfectly well on
-incomplete output files. Therefore, let the analysis run for as much time as
-you can spare, then continue with the remainder of this tutorial.
+```xml
+<run id="mcmc" spec="MCMC" chainLength="3000000">
+```
+
+We can see here the default value of 3 million iterations that we used in the
+previous tutorial. Change this value to 1 million. This should take at most
+around 6 minutes to run on a modern laptop.
 
 # Running the analysis
 
