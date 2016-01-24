@@ -30,7 +30,7 @@ You can easily install this package via BEAUti's package manager.  To do this, f
 2. From the *File* menu, select *Manage packages*.
 3. Find "MultiTypeTree" in the list of packages shown, select it and then click "Install/Upgrade":
 
-[[images_tutorial_CK/PackageManager.png]]
+[[images_tutorial_short/PackageManager.png]]
 
 (Note the actual version of MultiTypeTree may differ from the version shown in
 the figure. This is normal.)
@@ -42,7 +42,7 @@ Finally, **restart BEAUti.**  This is very important.  Strange behaviour will re
 ## Loading the Template
 
 From the *File* menu, select *Template* and then choose *MultiTypeTree*:
-[[images_tutorial_CK/MultiTypeTreeTemplate.png]]
+[[images_tutorial_short/MultiTypeTreeTemplate.png]]
 
 ## Loading the data
 
@@ -76,7 +76,7 @@ In this tutorial we will be using the influenza sequence data which is
 distributed with MultiTypeTree.  To make this easy to find, open the *File*
 menu and select *Set working dir*.  Then, from the submenu that appears, select
 *MultiTypeTree_rebuild*.
-[[images_tutorial_CK/SetWD.png]]
+[[images_tutorial_short/SetWD.png]]
 
 (This step is not required when loading your own data.)
 
@@ -87,7 +87,7 @@ the working directory, this can be found in the `examples/` directory shown
 when the file selection dialog box loads.
 
 Once this file is loaded, your BEAUti screen should look something like the following:
-[[images_tutorial_CK/SeqsLoaded.png]]
+[[images_tutorial_short/SeqsLoaded.png]]
 
 ## Setting up dates
 
@@ -103,14 +103,14 @@ Once the data is loaded, the next step is to specify the times at which the sequ
    button and select "after last" from the drop-down menu. (Note that the
    underscore character is already chosen as the delimiter.)
 
-[[images_tutorial_CK/TipDates.png]]
+[[images_tutorial_short/TipDates.png]]
 
 After clicking "OK" you should find that the tip date table is populated with
 times that match those in the sequence headers, and that the last column of the
 table contains "heights" (times before most recent sample) calculated from the
 times:
 
-[[images_tutorial_CK/TipDates2.png]]
+[[images_tutorial_short/TipDates2.png]]
 
 ## Setting up locations
 
@@ -127,12 +127,12 @@ to set the sample times:
    radio button and select group 2 from the drop-down menu.  (Note again that the
    underscore character is already chosen as the delimiter.)
 
-[[images_tutorial_CK/TipLocations.png]]
+[[images_tutorial_short/TipLocations.png]]
 
 After clicking "OK" you should find that the tip location table is populated
 with locations that match those in the sequence headers, as follows:
 
-[[images_tutorial_CK/TipLocations2.png]]
+[[images_tutorial_short/TipLocations2.png]]
 
 ## Substitution model
 
@@ -145,7 +145,7 @@ empirically estiamted from the alignment. To configure this in BEAUti:
 
 The BEAUti panel should now look like the following:
 
-[[images_tutorial_CK/SiteModel.png]]
+[[images_tutorial_short/SiteModel.png]]
 
 Note that the "Substitution rate" defined on this panel should be left
 unestimated - we use the "Clock rate" defined in the "Clock Model" panel to
@@ -162,12 +162,12 @@ site per year.  Usually the precise value is uknown and so the default behaviour
 
 To do this, first open the Mode menu and uncheck the "Automatic set clock rate" option:
 
-[[images_tutorial_CK/ClockNoAuto.png]]
+[[images_tutorial_short/ClockNoAuto.png]]
 
 Then, set the clock rate to 0.005 and uncheck the estimate checkbox. The Clock
 Model panel should now look like this:
 
-[[images_tutorial_CK/ClockRate.png]]
+[[images_tutorial_short/ClockRate.png]]
 
 ## Adjusting Priors
 
@@ -193,7 +193,7 @@ part of setting up this analysis.
 
 With the parameter priors de-expanded, the panel should finally appear as below:
 
-[[images_tutorial_CK/Priors.png]]
+[[images_tutorial_short/Priors.png]]
 
 ## MCMC Settings
 
@@ -213,7 +213,7 @@ also determines the fraction of trees that will be assessed as MAP tree
 candidates.  The default value therefore causes only 1 tree in every 10000 to
 be considered for this position:
 
-[[images_tutorial_CK/MCMC.png]]
+[[images_tutorial_short/MCMC.png]]
 
 Using smaller sampling periods will improve the accuracy of the MAP estimate at
 the expense of increased time spent writing trees to disk and increased log
@@ -230,7 +230,7 @@ At this point we have fully specified our analysis in BEAUti.  To actually run
 it, we need to save the model to an XML file and then run BEAST on that file.
 To save the model, simply select *Save* from the *File* menu:
 
-[[images_tutorial_CK/FileSave.png]]
+[[images_tutorial_short/FileSave.png]]
 
 Then enter a useful filename.  For this analysis, something like "h3n2" will
 suffice.  BEAUti will automatically append ".xml" to the file name you specify.
@@ -284,7 +284,7 @@ population size traces and choosing the "Marginal prob distribution" panel
 results in the following useful comparison between the sampled population size
 marginal posterior distributions:
 
-[[images_tutorial_CK/Tracer.png]]
+[[images_tutorial_short/Tracer.png]]
 
 Note that many of the ESS values are still less than 200 - the arbitrary
 threshold for acceptability. If this analysis were part of a serious study you
@@ -330,7 +330,7 @@ and "Display axis" from the same menu.
 The following shows the final tree of `h3n2_2deme.h3n2_2deme.map.log` in IcyTree, which
 represents our sampled estimate of the MAP multi-type tree:
 
-[[images_tutorial_CK/IcyTreeMAP.png]]
+[[images_tutorial_short/IcyTreeMAP.png]]
 
 While IcyTree is useful for rapidly visualizing the results of an analysis, it
 is not nearly as feature-rich as FigTree and not as capable for producing
@@ -356,7 +356,7 @@ simply load TreeAnnotator and select the `h3n2_2deme.h3n2_2deme.typedNode.trees`
 the input file and `h3n2_2deme.h3n2_2deme.summary.tree` as the output file.  Select "Mean
 heights" from the "Node heights" menu and set the burn-in percentage to 10:
 
-[[images_tutorial_CK/TreeAnnotator.png]]
+[[images_tutorial_short/TreeAnnotator.png]]
 
 Pressing the "Run" button will now produce an annotated summary tree.
 
@@ -374,7 +374,7 @@ colour decreases.
 Once these style preferences have been set, you should see something similar to
 the following:
 
-[[images_tutorial_CK/IcyTreeSummary.png]]
+[[images_tutorial_short/IcyTreeSummary.png]]
 
 Here we have a full consensus tree annotated by the locations at coalescence
 nodes and showing node height uncertainty, with the widths of the edges
