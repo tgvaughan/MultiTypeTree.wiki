@@ -247,8 +247,8 @@ The 3 million steps require on the order of 6 minutes to complete on a modern
 computer.
 
 **If for some reason you have trouble running BEAST on the computer you are
-using for the tutorial or if anything else goes wrong, you can download the
-[[final log files|h3n2_2deme_logs.zip]] and use them to complete the
+using for the tutorial or if anything else goes wrong, you can
+[[download the final log files|h3n2_2deme_logs.zip]] and use them to complete the
 tutorial.**
 
 # Analyzing the results

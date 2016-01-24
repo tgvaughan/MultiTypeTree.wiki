@@ -187,6 +187,14 @@ around 6 minutes to run on a modern laptop.
 Once you've finished updating the XML, you can run it in exactly the same way
 as you would run any other BEAST 2 XML.
 
+The 1 million steps we have chosen to run require on the order of 6 minutes to
+complete on a modern computer.
+
+**If for some reason you have trouble running BEAST on the computer you are
+using for the tutorial or if anything else goes wrong, you can
+[[download the final log files|h3n2_2deme_BASTA_logs.zip]] and use them to complete the
+tutorial.**
+
 ## Debugging errors
 
 Be warned that you are very likely to have BEAST exit with an error the first
