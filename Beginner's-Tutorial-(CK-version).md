@@ -251,20 +251,20 @@ looking at the results by following the instructions in the next section.
 
 The results of the analysis primarily consist of two parts:
 
-1. The parameter log, which is written to the file `h3n2.log`.
-2. The tree log, which is written to `h3n2.h3n2.trees`.
+1. The parameter log, which is written to the file `h3n2_2deme.log`.
+2. The tree log, which is written to `h3n2_2deme.h3n2_2deme.trees`.
 
-In addition, the file `h3n2.h3n2.map.trees` contains the running estimate of
-the MAP tree as a function of MCMC step number, while the file
-`h3n2.h3n2.typedNode.trees` is the TreeAnnotator-compatible file we'll use to
-assemble a summary tree.
+In addition, the file `h3n2_2deme.h3n2_2deme.map.trees` contains the running
+estimate of the MAP tree as a function of MCMC step number, while the file
+`h3n2_2deme.h3n2_2deme.typedNode.trees` is the TreeAnnotator-compatible file
+we'll use to assemble a summary tree.
 
 ## Parameter log file analysis
 
 We can use the program [Tracer](http://tree.bio.ed.ac.uk/software/tracer/) to
 view the parameter log file. To do this, start Tracer and then press the "+"
 button in the top-left hand corner of the window (under "Trace files"). Select
-the log file for this analysis (`h3n2.log`) from the file selection dialog box.
+the log file for this analysis (`h3n2_2deme.log`) from the file selection dialog box.
 The "Traces" table will then be populated with parameters and summary
 statistics corresponding to our structured coalescent analysis.
 
@@ -272,7 +272,8 @@ Important traces are:
 * `migModel.t:h3n2_popSize_*`: These give the (effective) structured coalescent
   population sizes for each of the locations in your model.
 
-* `migModel.t:h3n2_rateMatrix_A_B`: These give the structured coalescent immigration rates from B to A.
+* `migModel.t:h3n2_rateMatrix_A_B`: These give the structured coalescent
+  immigration rates from B to A.
 
 * `Tree.t:h3n2_count_A_to_B`: these give the actual number of ancestral
   migrations from location A to location B (**backward in time**).
@@ -285,13 +286,12 @@ marginal posterior distributions:
 
 [[images_tutorial_CK/Tracer.png]]
 
-Observe that the effective sample size (ESS) estimates in the above figure are
-still very low, even after all 10 million steps have been taken. This is
-especially true for the migration rate matrix elements, and means that these
-results should not be trusted until many more samples have been collected. (In
-the [published](http://dx.doi.org/10.1093/bioinformatics/btu201) analysis,
-nearly 400 million steps and more than 6 times as many sequences were
-used.)
+Note that many of the ESS values are still less than 200 - the arbitrary
+threshold for acceptibility. If this analysis were part of a serious study you
+would want to run the chain for another few million iterations to improve
+these. (In BEAST 2, analyses can be resumed - the samples you've already
+acquired will not be wasted.) For the purposes of this tutorial, however, these
+values are acceptible.
 
 ## Tree log visualization
 
