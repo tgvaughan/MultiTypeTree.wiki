@@ -5,7 +5,7 @@ In this tutorial, we will use the [BEAST 2](http://www.beast2.org/) package
 phylogenetic analysis of an influenza data set using the structured coalescent
 model.
 
-The data set used in this tutorial is a thinned (150 sequence) subset of the
+The data set used in this tutorial is a thinned (60 sequence) subset of the
 (980 sequence) data set used in the publication [Vaughan et al.,
 2014](http://dx.doi.org/10.1093/bioinformatics/btu201), which in turn was
 assembled from publicly-available data sets provided by various authors on
@@ -48,13 +48,13 @@ From the *File* menu, select *Template* and then choose *MultiTypeTree*:
 
 Once the template is loaded, we can load in our example sequence data.  In our case, this data is stored a FASTA file, the first few lines of which look like this:
 ```
-> CY003176_USA_2002.11780822
+> EU856841_HongKong_2005.34246575
 -----------GGGATAATTCTATTAACCATGAAGACTATCATTGCTTTGAGCTACATTT
-> CY000441_USA_2002.0109589
+> EU856989_HongKong_2002.58356164
 --CAAAAGCAGGGGATAATTCTATTAACCATGAAGACTATCATTGCTTTGAGCTACATTT...
-> CY019141_USA_2004.97808219
+> CY039495_HongKong_2004.5890411
 ------------------TTCTATTAACCATGAAGACTATCATTGCTTTGAGCTACATTC...
-> CY001096_USA_2003.9260274
+> EU856853_HongKong_2001.17808219
 ---------------------TATTAACCATGAAGACTATCATTGCTTTGAGCTACATTC...
 > CY010084_NewZealand_2005.62739726
 ---------------------TATTAACCATGAAGACTATCATTGCTTTGAGCTACATTC...
@@ -82,7 +82,7 @@ menu and select *Set working dir*.  Then, from the submenu that appears, select
 
 To load the file, open the *File* menu and select *Add alignment*.  This
 will open a file selection dialog box.  The example influenza sequence data
-file is named `h3n2.fna`.  Assuming you have followed the previous step to set
+file is named `h3n2_2deme.fna`.  Assuming you have followed the previous step to set
 the working directory, this can be found in the `examples/` directory shown
 when the file selection dialog box loads.
 
@@ -136,32 +136,38 @@ with locations that match those in the sequence headers, as follows:
 
 ## Substitution model
 
-For this analysis, we use a GTR substitution model with an unknown (estimated)
-proportion of invariant sites. To configure this in BEAUti:
+For this analysis, we will use the HKY substitution model with base frequencies
+empirically estiamted from the alignment. To configure this in BEAUti:
 
 1. Switch to the "Site Model" panel.
-2. Select GTR from the drop-down menu (the default option is JC69).
-3. For the "Proportion Invariant" enter "0.5" (or really any other number
-   greater than 0 and less than 1) and check the adjacent "estimate" checkbox.
+2. Select HKY from the drop-down menu (the default option is JC69).
+3. Select "Empirical" from the drop-down menu to the right of the "Frequencies" label.
 
 The BEAUti panel should now look like the following:
 
 [[images_tutorial_CK/SiteModel.png]]
 
-Note that the unchecked estimate box next to the CT rate is important to
-maintain identifiability.  (All the other transition rates can be considered
-relative to the CT rate.)  Note also that the "Substitution rate" defined on
-this panel should be left unestimated for a similar reason - we use the "Clock
-rate" defined in the "Clock Model" panel to determine the average per unit time
-rate of sequence evolution.  Used this way, the "substitution rate" is
-therefore not actually a rate (it's actually dimensionless) but is instead a
-rate multiplier that in our case we fix at 1.
+Note that the "Substitution rate" defined on this panel should be left
+unestimated - we use the "Clock rate" defined in the "Clock Model" panel to
+determine the average per unit time rate of sequence evolution.  Used this way,
+the "substitution rate" is therefore not actually a rate (it's actually
+dimensionless) but is instead a rate multiplier that in our case we fix at 1.
 
 ## Defining Clock model
 
-For this analysis we assume a strict clock.  The default values given in the
-"Clock Model" panel are therefore sufficient. (By default the `Clock.rate`
-parameter is estimated whenever sequences are serially sampled.)
+For this analysis we assume a strict clock. Since our alignment contains
+sequences sampled at different times and those times are measured in years, we
+must use a real clock rate expressed in units of expected substitutions per
+site per year.  Usually the precise value is uknown and so the default behaviour of BEAUti is to assume this rate is to be estimated.  For this data, however, we happen to know the true value quite well and so we can fix the clock rate to this known value.
+
+To do this, first open the Mode menu and uncheck the "Automatic set clock rate" option:
+
+[[images_tutorial_CK/ClockNoAuto.png]]
+
+Then, set the clock rate to 0.005 and uncheck the estimate checkbox. The Clock
+Model panel should now look like this:
+
+[[images_tutorial_CK/ClockRate.png]]
 
 ## Adjusting Priors
 
@@ -169,18 +175,21 @@ Because the structured coalescent is a model-based prior on the (multi-type)
 tree distribution, setting up the "Priors" panel is a particularly important
 part of setting up this analysis.
 
-1. Click the arrow to the left of the `structuredCoalescent.t:h3n2` parameter
+1. Click the arrow to the left of the `structuredCoalescent.t:h3n2_2deme` parameter
    to expand the tree prior.
-2. Click the up-arrow on the "number of demes" spinner to change its value to
-   3, matching the number of discrete locations in our model.
+2. Ensure the value shown in the "number of demes" spinner is equal to the
+   number of types present in your model. In this case, the default value of 2
+   is correct, but in general you will need to change this.
 3. Check the "estimate" checkboxes to the right of the population size vector
    and migration rate matrix tables. (These tables allow us to modify the
    initial values of these parameters, or fix them to known values.)
-4. Use the drop-down menus to change the priors for the `clockRate.c:h3n2`,
-   `popSizes.t:h3n2` and `rateMatrix.t:h3n2` parameters to "Log Normal".
+4. Use the drop-down menus to change the priors for the `popSizes.t:h3n2` and
+   `rateMatrix.t:h3n2` parameters to "Uniform".
 5. Click the arrows on the left-hand side of each of these parameters to alter
-   the details of these priors, changing the `M` parameter to 0 and the `S`
-   parameter to 4.
+   the details of these priors, changing the Lower and Upper bounds of the
+   distributions to 0.1 and 3 respectively. (These are very tight priors which
+   we use here to reduce the run time needed for the analysis.  You will want
+   to think carefully about the values you use here for any other data.)
 
 With the parameter priors de-expanded, the panel should finally appear as below:
 
@@ -190,8 +199,8 @@ With the parameter priors de-expanded, the panel should finally appear as below:
 
 In the MCMC panel, we can adjust the number of steps to use in the MCMC chain
 that will be used to sample from the joint posterior over multi-type trees and
-all of the model parameters.  In this case, we will stick with the default of
-10 million steps.
+all of the model parameters.  In this case, we will reduce the default of
+10 million steps down to 3 million steps.
 
 This panel also lets us adjust the fraction of sampled states that are written
 to the log and tree log files.
@@ -204,7 +213,7 @@ also determines the fraction of trees that will be assessed as MAP tree
 candidates.  The default value therefore causes only 1 tree in every 10000 to
 be considered for this position:
 
-[[images_tutorial_CK/MAPTreeLogger.png]]
+[[images_tutorial_CK/MCMC.png]]
 
 Using smaller sampling periods will improve the accuracy of the MAP estimate at
 the expense of increased time spent writing trees to disk and increased log
