@@ -17,14 +17,14 @@ procedure for modifying the XML file for a MultiTypeTree analysis generated
 using BEAUti so that the BASTA package is used instead.
 
 **WARNING:** This is a short tutorial that follows on from the
-[[Beginner's Tutorial (CK version)|Beginner's-Tutorial-(CK-version)]].
+[[Beginner's Tutorial (short version)|Beginner's-Tutorial-(short-version)]].
 This tutorial uses files generated during the course of the previous one, so it
 is absolutely essential that you complete the Beginner's Tutorial first.
 
 ## Software Requirements
 
 This tutorial has exactly the same software requirements as the [[Beginner's
-Tutorial (CK version)|Beginner's-Tutorial-(CK-version)]].
+Tutorial (short version)|Beginner's-Tutorial-(short-version)]].
 
 ## Installing BASTA
 
