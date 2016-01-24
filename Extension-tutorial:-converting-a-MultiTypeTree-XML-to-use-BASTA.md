@@ -32,7 +32,7 @@ As for MultiTypeTree, installation of BASTA is accomplished via BEAUti's
 package manager.  Simply start BEAUti, then select File->"Manage Packages". Now
 find and select BASTA in the table, then click Install/Upgrade:
 
-[[images_tutorial2/install_basta.png]]
+[[images_tutorial2_BASTA/install_basta.png]]
 
 # Modifying the XML
 
@@ -298,7 +298,7 @@ and popSizes.t:h3n2_2deme2 - the final integer representing the
 index into the alphabetically ordered list of deme names.  Hence the first is
 HongKong (black distribution), the second is NewZealand (blue distribution).
 
-[[images_tutorial2_CK/tracer_subpops.png]]
+[[images_tutorial_BASTA/tracer_subpops.png]]
 
 These distributions look very similar to the marginal densities we saw from the
 MultiTypeTree analysis.  Close inspection reveals however that the BASTA
@@ -352,7 +352,7 @@ Then use the following commands to produce a figure comparing the marginal densi
 Note that we have divided the population sizes reported by BASTA by 2 for the
 purposes of comparison.  This should produce a figure similar to the following:
 
-[[images_tutorial2_CK/popSize_compare.png]]
+[[images_tutorial_BASTA/popSize_compare.png]]
 
 Thus we confirm that the population sizes inferred by BASTA are in agreement
 with those inferred by the MultiTypeTree analysis.
@@ -363,7 +363,7 @@ The tree log file produced by BASTA is named `h3n2_2deme_BASTA.h3n2_2deme.trees`
 The raw trees it contains can easily be viewed using
 [IcyTree](http://tgvaughan.github.io/icytree), colouring the tree edges by "location":
 
-[[images_tutorial2_CK/tree_posterior_sample.png]]
+[[images_tutorial_BASTA/tree_posterior_sample.png]]
 
 Notice that while the edges are annotated with their locations, there are no
 location changes appearing along edges. Since BASTA integrates over the
@@ -379,7 +379,7 @@ input file and choose `h3n2_2deme_BASTA.summary.tree` as the output file. Also s
 the burn-in fraction to 10% and select "Mean heights" from the drop-down menu
 to the right of "Node heights".  Then press Run.
 
-[[images_tutorial2_CK/treeannotator.png]]
+[[images_tutorial_BASTA/treeannotator.png]]
 
 Again open [IcyTree](http://tgvaughan.github.io/icytree) (in Google Chrome or
 Mozilla Firefox), open the File menu and select "Load from file". Then choose
@@ -403,7 +403,7 @@ many of these options have keyboard shortcuts that can be found by selecting
 
 Once these options are set, you should see something like this:
 
-[[images_tutorial2_CK/summary_tree.png]]
+[[images_tutorial_BASTA/summary_tree.png]]
 
 Comparing this with the summary figure from the MultiTypeTree tutorial again
 suggest that BASTA's results are very close - indeed almost indistinguishable
