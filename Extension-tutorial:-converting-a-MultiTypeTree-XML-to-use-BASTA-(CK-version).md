@@ -359,9 +359,9 @@ with those inferred by the MultiTypeTree analysis.
 
 ## Tree file analysis
 
-The tree log file produced by BASTA is named `h3n2_BASTA.h3n2.trees`.
+The tree log file produced by BASTA is named `h3n2_2deme_BASTA.h3n2_2deme.trees`.
 The raw trees it contains can easily be viewed using
-[IcyTree](http://tgvaughan.github.io/icytree):
+[IcyTree](http://tgvaughan.github.io/icytree), colouring the tree edges by "location":
 
 [[images_tutorial2_CK/tree_posterior_sample.png]]
 
