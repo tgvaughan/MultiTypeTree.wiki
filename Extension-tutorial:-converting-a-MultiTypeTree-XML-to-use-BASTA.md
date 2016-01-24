@@ -179,8 +179,7 @@ the begining of the file and look like the following:
 ```
 
 We can see here the default value of 3 million iterations that we used in the
-previous tutorial. Change this value to 1 million. This should take at most
-around 6 minutes to run on a modern laptop.
+previous tutorial. Change this value to 1 million.
 
 # Running the analysis
 
