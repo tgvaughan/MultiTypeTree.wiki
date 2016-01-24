@@ -372,7 +372,7 @@ become increasingly transparent as the posterior probability for the displayed
 colour decreases.
 
 Once these style preferences have been set, you should see something similar to
-the following figure:
+the following:
 
 [[images_tutorial_CK/IcyTreeSummary.png]]
 
