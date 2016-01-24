@@ -16,10 +16,10 @@ therefore need to directly edit the BEAST XML input script.  This tutorial outli
 procedure for modifying the XML file for a MultiTypeTree analysis generated
 using BEAUti so that the BASTA package is used instead.
 
-**WARNING:** This is a short tutorial that follows on from the [[Beginner's
-Tutorial (CK version)|Beginner's-Tutorial-(CK-version)]].  This tutorial uses
-files generated during the course of the previous one, so it is absolutely
-essential that you complete the Beginner's Tutorial first.
+**WARNING:** This is a short tutorial that follows on from the
+[[Beginner's Tutorial (CK version)|Beginner's-Tutorial-(CK-version)]].
+This tutorial uses files generated during the course of the previous one, so it
+is absolutely essential that you complete the Beginner's Tutorial first.
 
 ## Software Requirements
 
