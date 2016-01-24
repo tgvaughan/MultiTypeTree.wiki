@@ -16,27 +16,23 @@ therefore need to directly edit the BEAST XML input script.  This tutorial outli
 procedure for modifying the XML file for a MultiTypeTree analysis generated
 using BEAUti so that the BASTA package is used instead.
 
-**WARNING: This is a short tutorial that follows on from the
-[[Beginner's Tutorial|Beginner's-Tutorial]].  This tutorial uses files
-generated during the course of the previous one, so it is absolutely essential
-that you complete the Beginner's Tutorial first.**
+**WARNING: This is a short tutorial that follows on from the [[Beginner's
+Tutorial (CK version)|Beginner's-Tutorial-(CK-version)]].  This tutorial uses
+files generated during the course of the previous one, so it is absolutely
+essential that you complete the Beginner's Tutorial first.**
 
 ## Software Requirements
 
 This tutorial has exactly the same software requirements as the [[Beginner's
-Tutorial|Beginner's-Tutorial]] and assumes you are running the pre-release of
-BEAST v2.3.3 which can be downloade from the 
+Tutorial (CK version)|Beginner's-Tutorial-(CK-version)]].
 
 ## Installing BASTA
 
 As for MultiTypeTree, installation of BASTA is accomplished via BEAUti's
 package manager.  Simply start BEAUti, then select File->"Manage Packages". Now
-find and select **BASTA_rebuild** in the table, then click Install/Upgrade.
-**Do not install the entry simply labeled "BASTA" - this will not work with the
-current BEAST 2.3.3 prerelease. If this is already installed, you will need to
-uninstall it before installing BASTA_rebuild.**
+find and select BASTA in the table, then click Install/Upgrade:
 
-[[images_tutorial2_CK/install_basta.png]]
+[[images_tutorial2/install_basta.png]]
 
 # Modifying the XML
 
@@ -79,7 +75,7 @@ the opening of the `<state>` element:
 ```
 
 The first changes we need to make are to replace
-`StructuredCaolescentMultiTypeTree` with
+`StructuredCoalescentMultiTypeTree` with
 `StructuredCoalescentMultiTypeTreeVolz` on the first line and on the remaining
 lines to replace all ocurrences of `migrationModel` and `MigrationModel` with
 `migrationModelVolz` and `MigrationModelVolz`, respectively.
