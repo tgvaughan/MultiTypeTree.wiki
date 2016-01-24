@@ -16,10 +16,10 @@ therefore need to directly edit the BEAST XML input script.  This tutorial outli
 procedure for modifying the XML file for a MultiTypeTree analysis generated
 using BEAUti so that the BASTA package is used instead.
 
-**WARNING: This is a short tutorial that follows on from the [[Beginner's
+**WARNING:** This is a short tutorial that follows on from the [[Beginner's
 Tutorial (CK version)|Beginner's-Tutorial-(CK-version)]].  This tutorial uses
 files generated during the course of the previous one, so it is absolutely
-essential that you complete the Beginner's Tutorial first.**
+essential that you complete the Beginner's Tutorial first.
 
 ## Software Requirements
 
@@ -37,7 +37,7 @@ find and select BASTA in the table, then click Install/Upgrade:
 # Modifying the XML
 
 As part of the last tutorial, you generated a BEAST 2 XML file named
-`h3n2.xml`. Create a copy of this file named `h3n2_BASTA.xml` and open it using
+`h3n2_2deme.xml`. Create a copy of this file named `h3n2_2deme_BASTA.xml` and open it using
 your favourite text editor. All subsequent edits will be done to this file.
 
 **WARNING:** Microsoft Word is _not_ a text editor in the sense that I mean
@@ -66,10 +66,10 @@ inferred. The first of these is the tree, whose definition starts just below
 the opening of the `<state>` element:
 
 ```xml
-<stateNode id="Tree.t:h3n2" spec="beast.evolution.tree.StructuredCoalescentMultiTypeTree">
-    <migrationModel id="migModelInit.t:h3n2" spec="beast.evolution.tree.MigrationModel">
-        <parameter id="RealParameter.0" dimension="6" estimate="false" name="rateMatrix">1.0 1.0 1.0 1.0 1.0 1.0</parameter>
-        <parameter id="RealParameter.01" dimension="3" estimate="false" name="popSizes">1.0 1.0 1.0</parameter>
+<stateNode id="Tree.t:h3n2_2deme" spec="beast.evolution.tree.StructuredCoalescentMultiTypeTree">
+    <migrationModel id="migModelInit.t:h3n2_2deme" spec="beast.evolution.tree.MigrationModel">
+        <parameter id="RealParameter.0" dimension="2" estimate="false" name="rateMatrix">1.0 1.0</parameter>
+        <parameter id="RealParameter.01" dimension="2" estimate="false" name="popSizes">1.0 1.0</parameter>
     </migrationModel>
     ...
 ```
@@ -87,11 +87,10 @@ the following `<distribution>` element which defines the approximate structured
 coalescent tree prior:
 
 ```xml
-<distribution id="structuredCoalescent.t:h3n2" spec="multitypetree.distributions.StructuredCoalescentTreeDensity" multiTypeTree="@Tree.t:h3n2">
-    <migrationModel id="migModel.t:h3n2" spec="beast.evolution.tree.MigrationModel" popSizes="@popSizes.t:h3n2" rateMatrix="@rateMatrix.t:h3n2"/>
+<distribution id="structuredCoalescent.t:h3n2_2deme" spec="multitypetree.distributions.StructuredCoalescentTreeDensity" multiTypeTree="@Tree.t:h3n2_2deme">
+    <migrationModel id="migModel.t:h3n2_2deme" spec="beast.evolution.tree.MigrationModel" popSizes="@popSizes.t:h3n2_2deme" rateMatrix="@rateMatrix.t:h3n2_2deme"/>
 </distribution>
 ```
-
 In the first line, change
 `multitypetree.distributions.StructuredCoalescentTreeDensity` to
 `multitypetreeVolz.distributions.StructuredCoalescentTreeDensityVolz` and the
@@ -104,20 +103,20 @@ In the second line, change the tag name `migrationModel` to
 ## Updating the operators
 
 Further on in the file, you should find a list of `<operator>` elements.
-Delete all of these from the first (with the attribute `id="STX.t:h3n2`) to the
-end of the element with the attribute `id="MTTUpDown.t:h3n2`, inclusive.
+We're going to replace the operators that deal specifically with the tree. To do this, delete the range of operator elements from the first (with the attribute `id="STX.t:h3n2_2deme`) to the
+end of the element with the attribute `id="MTTUpDown.t:h3n2_2deme`, inclusive.
 
 In place of these operators, add the following lines:
 
 ```xml
-<operator spec='multitypetreeVolz.operators.TypedSubtreeExchangeVolz' id='STX'
-    weight="10" multiTypeTree="@Tree.t:h3n2" migrationModel="@migModel.t:h3n2"/>
+    <operator spec='multitypetreeVolz.operators.TypedSubtreeExchangeVolz' id='STX'
+    weight="10" multiTypeTree="@Tree.t:h3n2_2deme" migrationModel="@migModel.t:h3n2_2deme"/>
 <operator spec="multitypetreeVolz.operators.TypedWilsonBaldingVolz" id="TWB"
-    weight="10" multiTypeTree="@Tree.t:h3n2" migrationModel="@migModel.t:h3n2" alpha="0.2"/>
+    weight="10" multiTypeTree="@Tree.t:h3n2_2deme" migrationModel="@migModel.t:h3n2_2deme" alpha="0.2"/>
 <operator spec="multitypetreeVolz.operators.MultiTypeUniformVolz" id="MTU"
-    weight="10" multiTypeTree="@Tree.t:h3n2" includeRoot="true" rootScaleFactor="0.9"/>
+    weight="10" multiTypeTree="@Tree.t:h3n2_2deme" includeRoot="true" rootScaleFactor="0.9"/>
 <operator spec="multitypetreeVolz.operators.MultiTypeTreeScaleVolz" id="MTTS2"
-    weight="10" multiTypeTree="@Tree.t:h3n2" scaleFactor="0.98" useOldTreeScaler="true"/>
+    weight="10" multiTypeTree="@Tree.t:h3n2_2deme" scaleFactor="0.98" useOldTreeScaler="true"/>
 ```
 
 ## Updating the loggers
@@ -127,27 +126,42 @@ output to disk. These are the `<logger>` elements that immediately follow the
 final `<operator>` element.
 
 To do this, find and delete the four lines contained within the first `<logger>`
-element that have attributes `id="nodeTypeCounts.t:h3n2`,
-`id="changeCounts.t:h3n2"`, `id="rootTypeLogger.t:h3n2` and
-`id="migModelLogger.t:h3n2"`. In their place, add the following lines:
+element that have attributes `id="nodeTypeCounts.t:h3n2_2deme"`,
+`id="changeCounts.t:h3n2_2deme"`, `id="rootTypeLogger.t:h3n2_2deme"` and
+`id="migModelLogger.t:h3n2_2deme"`. In their place, add the following lines:
 
 ```xml
-<log id="rootTypeLogger.t:h3n2" spec="multitypetreeVolz.util.TreeRootTypeLoggerVolz"
-    structuredCoalescentTreeDensityVolz="@structuredCoalescent.t:h3n2"/>
-<log id="changeCounts.t:h3n2" spec="multitypetreeVolz.util.MigrationCountsLoggerVolz"
-    density="@structuredCoalescent.t:h3n2"/>
-<log idref="popSizes.t:h3n2"/>
-<log idref="rateMatrix.t:h3n2"/>
+<log id="rootTypeLogger.t:h3n2_2deme" spec="multitypetreeVolz.util.TreeRootTypeLoggerVolz"
+    structuredCoalescentTreeDensityVolz="@structuredCoalescent.t:h3n2_2deme"/>
+<log id="changeCounts.t:h3n2_2deme" spec="multitypetreeVolz.util.MigrationCountsLoggerVolz"
+    density="@structuredCoalescent.t:h3n2_2deme"/>
+<log idref="popSizes.t:h3n2_2deme"/>
+<log idref="rateMatrix.t:h3n2_2deme"/>
 ```
 
-Then, in the third `<logger>` element (which has `id="treelog.t:h3n2"`),
-replace `<log idref="Tree.t:h3n2"/>` with `<log
-idref="structuredCoalescent.t:h3n2"/>`.
+Then, in the third `<logger>` element (which has `id="treelog.t:h3n2_2deme"`),
+replace `<log idref="Tree.t:h3n2_2deme"/>` with `<log
+idref="structuredCoalescent.t:h3n2_2deme"/>`.
 
 Finally, delete the last two `<logger>` elements which have attributes
-`id="maptreelog.t:h3n2"` and `id="typednodetreelog.t:h3n2"`. Note that each of
+`id="maptreelog.t:h3n2_2deme"` and `id="typednodetreelog.t:h3n2_2deme"`. Note that each of
 these loggers span 3 lines - you should therefore have deleted 6 lines in this
 step.
+
+## Reducing the chain length
+
+BASTA seems to require more time per iteration than
+MultiTypeTree, it will take quite a few hours for the BEAST run to terminate.
+Note that it is important to distinguish between iterations per unit time and
+the amount of time required to achieve a particular ESS.  Although the BASTA
+algorithm produces fewer iterations per unit time, its direct integration over
+the migration histories means that it is much faster at producing large ESS
+values, particularly when more than two or three demes are involved.
+
+This slow runtime shouldn't worry us too much for the tutorial either, as the
+tools used to visualize and summarize BEAST analyses work perfectly well on
+incomplete output files. Therefore, let the analysis run for as much time as
+you can spare, then continue with the remainder of this tutorial.
 
 # Running the analysis
 
@@ -180,7 +194,7 @@ Loading package EpiInf v1.0.0
 Loading package BDSKY v1.2.2
 Loading package BEAST_CLASSIC v1.2.0
 [Fatal Error] h3n2_BASTA.xml:469:14: The value of attribute "spec" associated with an element type "log" must not contain the '<' character.
-org.xml.sax.SAXParseException; systemId: file:/home/tvaughan/.beast/2.3/MultiTypeTree/examples/tmp/h3n2_BASTA.xml; lineNumber: 469; columnNumber: 14; The value of attribute "spec" associated with an element type "log" must not contain the '<' character.
+org.xml.sax.SAXParseException; systemId: file:/home/tvaughan/.beast/2.3/MultiTypeTree/examples/tmp/h3n2_2deme_BASTA.xml; lineNumber: 469; columnNumber: 14; The value of attribute "spec" associated with an element type "log" must not contain the '<' character.
         at com.sun.org.apache.xerces.internal.parsers.DOMParser.parse(DOMParser.java:257)
         at com.sun.org.apache.xerces.internal.jaxp.DocumentBuilderImpl.parse(DocumentBuilderImpl.java:339)
         at javax.xml.parsers.DocumentBuilder.parse(DocumentBuilder.java:205)
@@ -199,7 +213,7 @@ the parser did not expect to see the character `<` at this point. Why not?
 Looking again at the error, it seems to be suggesting that this `<` is
 appearing in the value of a `spec` attribute. How could this be? Looking closely in the file at the line immediately above (468) we see:
 ```xml
-<log id="treeLength.t:h3n2" spec='multitypetree.util.TreeLengthLogger" tree="@Tree.t:h3n2"/>
+<log id="treeLength.t:h3n2_2deme" spec='multitypetree.util.TreeLengthLogger" tree="@Tree.t:h3n2_2deme"/>
 
 ```
 The syntax highlighting gives a strong clue as to the error: everything,
@@ -221,7 +235,7 @@ Error detected about here:
   <beast>
       <run id='mcmc' spec='MCMC'>
           <logger id='tracelog'>
-              <log id='treeLength.t:h3n2' spec='multitypetre.util.TreeLengthLogger'>
+              <log id='treeLength.t:h3n2_2deme' spec='multitypetre.util.TreeLengthLogger'>
 
 ```
 
@@ -235,36 +249,20 @@ error. By doing this we see that we've typed `multitypetre` instead of
 Of course the errors you see will be different, but hopefully these examples
 have given you some idea as to how these can be solved.
 
-## Running time
-
-Because we're using the same number of iterations we set up for the
-MultiTypeTree analysis and BASTA seems to require more time per iteration than
-MultiTypeTree, it will take quite a few hours for the BEAST run to terminate.
-Note that it is important to distinguish between iterations per unit time and
-the amount of time required to achieve a particular ESS.  Although the BASTA
-algorithm produces fewer iterations per unit time, its direct integration over
-the migration histories means that it is much faster at producing large ESS
-values, particularly when more than two or three demes are involved.
-
-This slow runtime shouldn't worry us too much for the tutorial either, as the
-tools used to visualize and summarize BEAST analyses work perfectly well on
-incomplete output files. Therefore, let the analysis run for as much time as
-you can spare, then continue with the remainder of this tutorial.
-
 # Analyzing the results
 
 Like the MultiTypeTree analysis, the results of the BASTA analysis consist of:
 
-1. The parameter log, written to the file `h3n2_BASTA.log`, and
-2. The tree log, which is written to `h3n2_BASTA.h3n2.trees`.
+1. The parameter log, written to the file `h3n2_2deme_BASTA.log`, and
+2. The tree log, which is written to `h3n2_2deme_BASTA.h3n2.trees`.
 
 Unlike the MultiTypeTree analysis, no `.map.trees` or `.typedNode.trees` files are produced.
 
 One thing to keep in mind is that BASTA does not use the original deme labels
 in the output, but instead uses integers corresponding to the position in the
 alphabetically/lexographically ordered list of these labels. In our case the
-(sorted) original labels were HongKong, NewZealand and USA, so the mapping will
-be 1 -> HongKong, 2 -> NewZealand and 3 -> USA.
+(sorted) original labels were HongKong and NewZealand, so the mapping will
+be 1 -> HongKong and 2 -> NewZealand.
 
 ## Parameter log file analysis
 
