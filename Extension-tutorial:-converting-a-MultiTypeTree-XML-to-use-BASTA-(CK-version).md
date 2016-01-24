@@ -148,6 +148,24 @@ Finally, delete the last two `<logger>` elements which have attributes
 these loggers span 3 lines - you should therefore have deleted 6 lines in this
 step.
 
+## Updating the parameter priors
+
+As we will see shortly, BASTA and MultiTypeTree differ slightly in
+their definition of their subpopulation size parameter - for the same data, BASTA produces population sizes which are a factor of two larger than those produced by MultiTypeTree.  This is of no real consequence provided one knows which definition is being used. However, it means that we must take care when applying the priors defined over MultiTypeTree population sizes to those in BASTA.
+
+In our case, we have used a very tight uniform prior of [0.1, 3] on the
+population size. The equivalent prior applied to a BASTA analysis is [0.2, 6].
+To change this, find the `<prior>` element with the attribute
+`id="popSizesPrior.t:h3n2_2deme"`:
+
+```xml
+<prior id="popSizesPrior.t:h3n2_2deme" name="distribution" x="@popSizes.t:h3n2_2deme">
+    <Uniform id="Uniform.0" lower="0.1" name="distr" upper="3.0"/>
+</prior>
+```
+
+replace `lower="0.1"` with `lower="0.2"` and `lower="0.3"` with `lower="0.6"`.
+
 ## Reducing the chain length
 
 BASTA seems to require more time per iteration than MultiTypeTree, but BASTA in
@@ -268,37 +286,27 @@ be 1 -> HongKong and 2 -> NewZealand.
 ## Parameter log file analysis
 
 We again use [Tracer](http://tree.bio.ed.ac.uk/software/tracer/) to view the
-parameter log file in exactly the same manner as for the MultiTypeTree tutorial.
+parameter log file in exactly the same manner as for the MultiTypeTree
+tutorial. You will probably see that some of the ESS values are still quite
+low. As for the previous MultiTypeTree analysis, a serious analysis of this
+data would require maybe four times as many iterations as this to ensure that
+ESS values for all parameters exceed the accesptability threshold of 200.
 
-
-Note firstly that the posterior ESS is very small (even when all 10 million
-steps are completed).  Looking at the other parameters, it seems as though this
-is driven by the rate parameter. All of the other parameters (with the
-exception of the tree length, which is tightly correlated with the clock rate)
-have satisfactory ESS values. Additionally, looking at the trace for the clock
-rate it appears that we have actually converged and that the low ESS is due to
-slow mixing - a suspicion that is supported by the fact that the mean clock
-rate here is very similar to the clock rate estimated from the previous
-tutorial.
-
-[[images_tutorial2_CK/tracer_clockrate.png]]
-
-Secondly, consider the marginal posteriors of the three sub-population sizes.
-Note that the population sizes are refered to as popSizes.t:h3n21,
-popSizes.t:h3n22 and popSizes.t:h3n23 - the final integer representing the
+Now, consider the marginal posteriors of the three sub-population sizes.
+Note that the population sizes are refered to as popSizes.t:h3n2_2deme1,
+and popSizes.t:h3n2_2deme2 - the final integer representing the
 index into the alphabetically ordered list of deme names.  Hence the first is
-HongKong (black distribution), the second is NewZealand (blue distribution) and the third is
-USA (red distribution).
+HongKong (black distribution), the second is NewZealand (blue distribution).
 
 [[images_tutorial2_CK/tracer_subpops.png]]
 
 These distributions look very similar to the marginal densities we saw from the
 MultiTypeTree analysis.  Close inspection reveals however that the BASTA
-population sizes are greater by a factor of 2 than the MultiTypeTree sizes.
-This is no cause for concern, but simply due to BASTA and MultiTypeTree using
-definitions of the population size parameter that differ by this factor.  What
-is important is that once this factor is taken into account, the two sets of
-distributions should overlap nicely.
+population sizes are greater by a factor of 2 than the MultiTypeTree sizes, as
+we anticipated.  This is no cause for concern, but simply due to BASTA and
+MultiTypeTree using definitions of the population size parameter that differ by
+this factor.  What is important is that once this factor is taken into account,
+the two sets of distributions should overlap nicely.
 
 Determining whether this is true is not possible in Tracer due to the different
 order and number of elements that appear in the MultiTypeTree and BASTA log
@@ -308,8 +316,8 @@ Open R and ensure the working directory is set to a directory containing both
 the MultiTypeTree and BASTA log files from this tutorial and the last. Then,
 load the contents of the parameter log files as data frames using the following
 
-    > df <- read.table("h3n2.log", header=TRUE, sep='\t')
-    > dfb <- read.table("h3n2_BASTA.log", header=TRUE, sep='\t')
+    > df <- read.table("h3n2_2deme.log", header=TRUE, sep='\t')
+    > dfb <- read.table("h3n2_2deme_BASTA.log", header=TRUE, sep='\t')
 
 The first thing we need to do is remove a fraction of these logs to account for
 MCMC burn-in. The easiest way to do this is to define a function:
@@ -328,16 +336,18 @@ a sensible choice.)
 
 Then use the following commands to produce a figure comparing the marginal densities:
 
-    > plot(density(df$migModel.t.h3n2.popSize_HongKong), xlim=c(0,3), ylim=c(0,5), col='black',
-        xlab="Population size", main="BASTA/MultiTypeTree H3N2 pop size comparison")
-    > lines(density(df$migModel.t.h3n2.popSize_NewZealand), col='blue')
-    > lines(density(df$migModel.t.h3n2.popSize_USA), col='red')
-    > lines(density(dfb$popSizes.t.h3n21/2), xlim=c(0,3), ylim=c(0,5), col='black', lty=2)
-    > lines(density(dfb$popSizes.t.h3n22/2), col='blue', lty=2)
-    > lines(density(dfb$popSizes.t.h3n23/2), col='red', lty=2)
+    > plot(density(df$migModel.t.h3n2_2deme.popSize_HongKong), xlim=c(0,3), ylim=c(0,3),
+         lwd=2, col='black',
+         xlab="Population size", main="BASTA/MultiTypeTree H3N2 pop size comparison")
+    > lines(density(df$migModel.t.h3n2_2deme.popSize_NewZealand),
+          col='blue', lwd=2)
+    > lines(density(dfb$popSizes.t.h3n2_2deme1/2), xlim=c(0,3), ylim=c(0,5),
+          col='black', lty=2, lwd=2)
+    > lines(density(dfb$popSizes.t.h3n2_2deme2/2), col='blue',
+          lty=2, lwd=2)
     > legend('topright', inset=0.05,
-        c("HongKong", "NewZealand", "USA", "MultiTypeTree", "BASTA"),
-        lty=c(1,1,1,1,2), col=c("black", "blue", "red", "grey", "grey"))
+        c("HongKong", "NewZealand", "MultiTypeTree", "BASTA"),
+        lty=c(1,1,1,2), lwd=2, col=c("black", "blue", "grey", "grey"))
 
 Note that we have divided the population sizes reported by BASTA by 2 for the
 purposes of comparison.  This should produce a figure similar to the following:
