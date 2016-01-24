@@ -367,15 +367,15 @@ The raw trees it contains can easily be viewed using
 
 Notice that while the edges are annotated with their locations, there are no
 location changes appearing along edges. Since BASTA integrates over the
-migration histories internally, the tree log file `h3n2_BASTA.h3n2.trees`
+migration histories internally, the tree log file `h3n2_2deme_BASTA.h3n2_2deme.trees`
 produced by the analysis is similar to the `h3n2.h3n2.typedNode.log` file
 produced by the MultiTypeTree analysis, in that it only contains information
 regarding the location of lineages at the internal coalescent nodes.  This
 means that we can analyze this file directly using TreeAnnotator to produce a
 summary tree.
 
-To do this, open TreeAnnotator again and select `h3n2_BASTA.h3n2.trees` as the
-input file and choose `h3n2_BASTA.summary.tree` as the output file. Also set
+To do this, open TreeAnnotator again and select `h3n2_2deme_BASTA.h3n2_2deme.trees` as the
+input file and choose `h3n2_2deme_BASTA.summary.tree` as the output file. Also set
 the burn-in fraction to 10% and select "Mean heights" from the drop-down menu
 to the right of "Node heights".  Then press Run.
 
@@ -414,6 +414,6 @@ exact structed coalescent.
 
 While this tutorial has explained in detail how to use BASTA as a package, it
 has not demonstrated the real strength of BASTA which lies in annalyzing data
-involving many more than 3 locations.  I encourage you to read the BASTA paper
+involving many more than 2 locations.  I encourage you to read the BASTA paper
 in full and perhaps now progress onto looking at its own documentation to get a
 deeper understanding of what it is capable of.
