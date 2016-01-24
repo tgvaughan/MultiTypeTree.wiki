@@ -13,27 +13,24 @@ assembled from publicly-available data sets provided by various authors on
 
 ## Software Requirements
 
-In order to proceed, ensure you have
-[BEAST 2.3.3 pre-release 2](https://github.com/CompEvol/beast2/releases/tag/2.3.3pre)
-installed.  To analyze the inference results you'll also need a recent versions of
-[Tracer](http://tree.bio.ed.ac.uk/software/tracer/) and
-[FigTree](http://tree.bio.ed.ac.uk/software/figtree/).
+In order to proceed, ensure you have the latest version (currently 2.3) of
+[BEAST 2](http://www.beast2.org/) installed.  To analyze the inference results
+you'll also need a recent versions of
+[Tracer](http://tree.bio.ed.ac.uk/software/tracer/) and an up-to-date version of 
+[Google Chrome](http://www.google.com/chrome) or
+[Mozilla Firefox](https://www.mozilla.org/en-US/firefox/).
+
 
 ## Installing the MultiTypeTree package
+
 
 You can easily install this package via BEAUti's package manager.  To do this, follow these steps:
 
 1. Start BEAUti
 2. From the *File* menu, select *Manage packages*.
-3. Find "MultiTypeTree_rebuild" in the list of packages shown, select it and then click "Install/Upgrade":
+3. Find "MultiTypeTree" in the list of packages shown, select it and then click "Install/Upgrade":
 
 [[images_tutorial_CK/PackageManager.png]]
-
-Note that you **must** install "MultiTypeTree_rebuild", **not**
-"MultiTypeTree".  If "MultiTypeTree" is already installed, uninstall it and
-install "MultiTypeTree_rebuild" instead.  This is because the standard
-"MultiTypeTree" package is not compatible with the BEAST 2.3.3 pre-release we
-will be using.
 
 Finally, **restart BEAUti.**  This is very important.  Strange behaviour will result if you do not restart the program.
 
