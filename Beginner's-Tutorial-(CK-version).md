@@ -32,6 +32,9 @@ You can easily install this package via BEAUti's package manager.  To do this, f
 
 [[images_tutorial_CK/PackageManager.png]]
 
+(Note the actual version of MultiTypeTree may differ from the version shown in
+the figure. This is normal.)
+
 Finally, **restart BEAUti.**  This is very important.  Strange behaviour will result if you do not restart the program.
 
 # Setting up the analysis using BEAUti
