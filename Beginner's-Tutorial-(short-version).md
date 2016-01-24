@@ -243,9 +243,13 @@ platform, then select the file you generated in the last section as the input
 file.  (Refer to the documentation provided at
 [www.beast2.org](http://www.beast2.org/) for detailed instructions.)
 
-The 10 million steps require a bit over an hour to complete on a modern desktop
-computer.  However, once the analysis is running you can immediately begin
-looking at the results by following the instructions in the next section.
+The 3 million steps require on the order of 6 minutes to complete on a modern
+computer.
+
+**If for some reason you have trouble running BEAST on the computer you are
+using for the tutorial or if anything else goes wrong, you can download the
+[[final log files|h3n2_2deme_logs.zip]] and use them to complete the
+tutorial.**
 
 # Analyzing the results
 
