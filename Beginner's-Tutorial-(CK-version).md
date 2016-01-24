@@ -269,13 +269,13 @@ The "Traces" table will then be populated with parameters and summary
 statistics corresponding to our structured coalescent analysis.
 
 Important traces are:
-* `migModel.t:h3n2_popSize_*`: These give the (effective) structured coalescent
+* `migModel.t:h3n2_2deme.popSize_*`: These give the (effective) structured coalescent
   population sizes for each of the locations in your model.
 
-* `migModel.t:h3n2_rateMatrix_A_B`: These give the structured coalescent
+* `migModel.t:h3n2_2deme.rateMatrix_A_B`: These give the structured coalescent
   immigration rates from B to A.
 
-* `Tree.t:h3n2_count_A_to_B`: these give the actual number of ancestral
+* `Tree.t:h3n2_2deme.count_A_to_B`: these give the actual number of ancestral
   migrations from location A to location B (**backward in time**).
 
 The panels tabs at the top-right of the window can be used to display one or
@@ -287,7 +287,7 @@ marginal posterior distributions:
 [[images_tutorial_CK/Tracer.png]]
 
 Note that many of the ESS values are still less than 200 - the arbitrary
-threshold for acceptibility. If this analysis were part of a serious study you
+threshold for acceptability. If this analysis were part of a serious study you
 would want to run the chain for another few million iterations to improve
 these. (In BEAST 2, analyses can be resumed - the samples you've already
 acquired will not be wasted.) For the purposes of this tutorial, however, these
@@ -327,10 +327,10 @@ the edge type, open the "Style" menu, navigate to the "Colour edges by" submenu
 and select "type". A legend and axis can be added by choosing "Display legend"
 and "Display axis" from the same menu.
 
-The following shows the final tree of `h3n2.h3n2.map.log` in IcyTree, which
+The following shows the final tree of `h3n2_2deme.h3n2_2deme.map.log` in IcyTree, which
 represents our sampled estimate of the MAP multi-type tree:
 
-[[images_tutorial_CK/IcyTree.png]]
+[[images_tutorial_CK/IcyTreeMAP.png]]
 
 While IcyTree is useful for rapidly visualizing the results of an analysis, it
 is not nearly as feature-rich as FigTree and not as capable for producing
@@ -351,29 +351,50 @@ in the tree log files. The MAP tree discards almost all of this information.
 
 We can make better use of our raw analysis results by using the TreeAnnotator
 program which is distributed with BEAST to analyze the
-`h3n2.h3n2.typedNode.trees` which were produced by our MCMC run.  To do this,
-simply load TreeAnnotator and select the `h3n2.h3n2.typedNode.trees` file as
-the input file and `h3n2.h3n2.summary.tree` as the output file.  Select "Mean
+`h3n2_2deme.h3n2_2deme.typedNode.trees` which were produced by our MCMC run.  To do this,
+simply load TreeAnnotator and select the `h3n2_2deme.h3n2_2deme.typedNode.trees` file as
+the input file and `h3n2_2deme.h3n2_2deme.summary.tree` as the output file.  Select "Mean
 heights" from the "Node heights" menu and set the burn-in percentage to 10:
 
 [[images_tutorial_CK/TreeAnnotator.png]]
 
-Pressing the "Run" button will now produce an annotated summary tree.  To
-visualize this tree, start FigTree, choose File->Open, then select the file
-`h3n2.h3n2.summary.tree` using the file selection dialog. In the "Appearance"
-pane select "type" from the "Colour by" menu. Increase the line weight to at
-least 2, then select "type.prob" from the "Width by" menu. Turn on "Node bars"
-and select "height\_95%\_HPD" from the menu in the corresponding pane. Lastly,
-check the "Legend" check-box and select "type" from the menu in the
-corresponding pane to produce something like the following:
+Pressing the "Run" button will now produce an annotated summary tree.
 
-[[images_tutorial_CK/FigTree.png]]
+To visualize this tree, open IcyTree once more (maybe open it in a new browser
+tab), choose File->Open, then select the file
+`h3n2_2deme.h3n2_2deme.summary.tree` using the file selection dialog. Follow
+the instructions provided for the MAP tree above to colour the tree by the
+"type" attribute and add the legend and time axis. In addition, open the Style
+menu and from the "Node height error bars" sub-menu select "height_95%_HPD" to
+add error bars to the internal node heights. Also, open the Style menu and from
+the "Edge opacity" sub-menu select "type.prob". This will cause the edges to
+become increasingly transparent as the posterior probability for the displayed
+colour decreases.
+
+Once these style preferences have been set, you should see something similar to
+the following figure:
+
+[[images_tutorial_CK/IcyTreeSummary.png]]
 
 Here we have a full consensus tree annotated by the locations at coalescence
 nodes and showing node height uncertainty, with the widths of the edges
 representing how certain we can be of the location estimate at each point on
 the tree. This is a much more comprehensive summary of the phylogenetic side of
 our analysis.
+
+One thing to pay attention to here is that the most probable root location is
+given by the summary tree to be Hong Kong (under our model which assumes that
+only Hong Kong and New Zealand exist). By hovering the mouse cursor over the
+tiny edge above the root will bring up a table in which posterior probability
+of the displayed root location (`type.prob`) can be seen to be approximately
+90%. The analysis therefore strongly supports a Hong Kong origin over a New
+Zealand origin.  In contrast, the estimated MAP tree gives displays a root
+location of NZ.  Why is this?
+
+There are at least two answers to this.  Firstly, the MAP estimate is a
+(possibly poor) _estimate_ of the true MAP tree. Secondly, just because the MAP
+tree has the highest posterior density of any tree sampled, doesn't mean that
+its individual features are shared with most of the trees sampled.
 
 # Final notes
 
@@ -382,7 +403,7 @@ Over the course of this tutorial we have learned how to
 1. install the MultiTypeTree package,
 2. put together a structured coalescent analysis using BEAUti,
 3. run the analysis using BEAST, and
-4. process and view the results using Tracer, IcyTree, TreeAnnotator and FigTree.
+4. process and view the results using Tracer, IcyTree, and TreeAnnotator.
 
 Before finishing, there are three important points that need to be made.
 The first of these is simply this:
