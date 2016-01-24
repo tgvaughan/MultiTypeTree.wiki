@@ -32,7 +32,7 @@ As for MultiTypeTree, installation of BASTA is accomplished via BEAUti's
 package manager.  Simply start BEAUti, then select File->"Manage Packages". Now
 find and select BASTA in the table, then click Install/Upgrade:
 
-[[images_tutorial2_BASTA/install_basta.png]]
+[[images_tutorial_BASTA/install_basta.png]]
 
 # Modifying the XML
 
