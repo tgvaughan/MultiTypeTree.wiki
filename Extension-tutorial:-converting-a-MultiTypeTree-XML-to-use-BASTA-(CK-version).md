@@ -405,10 +405,9 @@ Once these options are set, you should see something like this:
 
 [[images_tutorial2_CK/summary_tree.png]]
 
-Comparing this with the summary figure from the MultiTypeTree tutorial (beware
-the unfortunate colour reassignment) again suggest that BASTA's results are
-very close - indeed almost indistinguishable in this case - from those of the
-exact structed coalescent.
+Comparing this with the summary figure from the MultiTypeTree tutorial again
+suggest that BASTA's results are very close - indeed almost indistinguishable
+in this case - from those of the exact structed coalescent.
 
 # Final thoughts
 
