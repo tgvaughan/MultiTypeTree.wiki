@@ -164,7 +164,7 @@ To change this, find the `<prior>` element with the attribute
 </prior>
 ```
 
-replace `lower="0.1"` with `lower="0.2"` and `upper="0.3"` with `upper="0.6"`.
+replace `lower="0.1"` with `lower="0.2"` and `upper="3.0"` with `upper="6.0"`.
 
 ## Reducing the chain length
 
