@@ -232,7 +232,7 @@ To save the model, simply select *Save* from the *File* menu:
 
 [[images_tutorial_short/FileSave.png]]
 
-Then enter a useful filename.  For this analysis, something like "h3n2" will
+Then enter a useful filename.  For this analysis, something like "h3n2_2deme" will
 suffice.  BEAUti will automatically append ".xml" to the file name you specify.
 
 
