@@ -46,3 +46,31 @@ Running beast on this file should now initialse the tree state using a typed tre
 
 ## Performing inference on a fixed tree
 
+As stated above, a potential use for setting the initial tree is to infer ancestral types or type model parameters (migration rates, sub-population sizes) conditional on a known (typed/untyped) tree.  In order to condition the analysis on the tree, it is necessary to prevent the MCMC from altering it by removing operators that affect the tree.  An analysis set up using MTT's BEAUti interface produces the following elements toward the end of the XML file:
+```xml
+    <operator id="STX.t:h3n2" spec="multitypetree.operators.TypedSubtreeExchange" migrationModel="@migModel.t:h3n2" multiTypeTree="@Tree.t:h3n2" weight="10.0"/>
+
+    <operator id="TWB.t:h3n2" spec="multitypetree.operators.TypedWilsonBalding" alpha="0.2" migrationModel="@migModel.t:h3n2" multiTypeTree="@Tree.t:h3n2" weight="10.0"/>
+
+    <operator id="NR.t:h3n2" spec="multitypetree.operators.NodeRetype" migrationModel="@migModel.t:h3n2" multiTypeTree="@Tree.t:h3n2" weight="10.0"/>
+
+    <operator id="NSR1.t:h3n2" spec="multitypetree.operators.NodeShiftRetype" migrationModel="@migModel.t:h3n2" multiTypeTree="@Tree.t:h3n2" rootOnly="true" weight="10.0"/>
+
+    <operator id="NSR2.t:h3n2" spec="multitypetree.operators.NodeShiftRetype" migrationModel="@migModel.t:h3n2" multiTypeTree="@Tree.t:h3n2" noRoot="true" weight="10.0"/>
+
+    <operator id="MTU.t:h3n2" spec="multitypetree.operators.MultiTypeUniform" includeRoot="true" migrationModel="@migModel.t:h3n2" multiTypeTree="@Tree.t:h3n2" weight="10.0"/>
+
+    <operator id="MTTS.t:h3n2" spec="multitypetree.operators.MultiTypeTreeScale" migrationModel="@migModel.t:h3n2" multiTypeTree="@Tree.t:h3n2" scaleFactor="0.98" useOldTreeScaler="true" weight="10.0"/>
+
+    <operator id="MTTUpDown.t:h3n2" spec="multitypetree.operators.MultiTypeTreeScale" migrationModel="@migModel.t:h3n2" multiTypeTree="@Tree.t:h3n2" scaleFactor="0.98" useOldTreeScaler="true" weight="10.0">
+        <parameter idref="popSizes.t:h3n2"/>
+        <parameterInverse idref="clockRate.c:h3n2"/>
+        <parameterInverse idref="rateMatrix.t:h3n2"/>
+    </operator>
+```
+
+To fix the entire typed tree, remove all of these 8 operators.  To fix the untyped portion of the tree only, remove all operators besides the following "NodeRetype" operator:
+```xml
+    <operator id="NR.t:h3n2" spec="multitypetree.operators.NodeRetype" migrationModel="@migModel.t:h3n2" multiTypeTree="@Tree.t:h3n2" weight="10.0"/>
+```
+(This operator selects an internal node at random, draws a new type for it, then produces new type-change paths between the node and each of its neighbours. It is the only operator that affects just the types on the tree.)
