@@ -13,7 +13,7 @@ assembled from publicly-available data sets provided by various authors on
 
 ## Software Requirements
 
-In order to proceed, ensure you have the latest version (currently 2.3) of
+In order to proceed, ensure you have the latest version of
 [BEAST 2](http://www.beast2.org/) installed.  To analyze the inference results
 you'll also need a recent versions of
 [Tracer](http://tree.bio.ed.ac.uk/software/tracer/) and [FigTree](http://tree.bio.ed.ac.uk/software/figtree/).
