@@ -67,7 +67,7 @@ the opening of the `<state>` element:
 
 ```xml
 <stateNode id="Tree.t:h3n2_2deme" spec="beast.evolution.tree.StructuredCoalescentMultiTypeTree">
-    <migrationModel id="migModelInit.t:h3n2_2deme" spec="beast.evolution.tree.MigrationModel">
+    <migrationModel id="migModelInit.t:h3n2_2deme" spec="beast.evolution.tree.SCMigrationModel">
         <parameter id="RealParameter.0" dimension="2" estimate="false" name="rateMatrix">1.0 1.0</parameter>
         <parameter id="RealParameter.01" dimension="2" estimate="false" name="popSizes">1.0 1.0</parameter>
     </migrationModel>
@@ -77,7 +77,7 @@ the opening of the `<state>` element:
 The first changes we need to make are to replace
 `StructuredCoalescentMultiTypeTree` with
 `StructuredCoalescentMultiTypeTreeVolz` on the first line and on the remaining
-lines to replace all ocurrences of `migrationModel` and `MigrationModel` with
+lines to replace all ocurrences of `migrationModel` and `SCMigrationModel` with
 `migrationModelVolz` and `MigrationModelVolz`, respectively.
 
 ## Updating the tree prior
@@ -88,7 +88,7 @@ coalescent tree prior:
 
 ```xml
 <distribution id="structuredCoalescent.t:h3n2_2deme" spec="multitypetree.distributions.StructuredCoalescentTreeDensity" multiTypeTree="@Tree.t:h3n2_2deme">
-    <migrationModel id="migModel.t:h3n2_2deme" spec="beast.evolution.tree.MigrationModel" popSizes="@popSizes.t:h3n2_2deme" rateMatrix="@rateMatrix.t:h3n2_2deme"/>
+    <migrationModel id="migModel.t:h3n2_2deme" spec="beast.evolution.tree.SCMigrationModel" popSizes="@popSizes.t:h3n2_2deme" rateMatrix="@rateMatrix.t:h3n2_2deme"/>
 </distribution>
 ```
 In the first line, change
@@ -97,7 +97,7 @@ In the first line, change
 attribute name `multiTypeTree` to `multiTypeTreeVolz`.
 
 In the second line, change the tag name `migrationModel` to
-`migrationModelVolz` and replace `beast.evolution.tree.MigrationModel` with
+`migrationModelVolz` and replace `beast.evolution.tree.SCMigrationModel` with
 `beast.evolution.tree.MigrationModelVolz`.
 
 ## Updating the operators
@@ -125,10 +125,11 @@ We now need to modify some of the lines which tell BEAST how to write the
 output to disk. These are the `<logger>` elements that immediately follow the
 final `<operator>` element.
 
-To do this, find and delete the four lines contained within the first `<logger>`
-element that have attributes `id="nodeTypeCounts.t:h3n2_2deme"`,
-`id="changeCounts.t:h3n2_2deme"`, `id="rootTypeLogger.t:h3n2_2deme"` and
-`id="migModelLogger.t:h3n2_2deme"`. In their place, add the following lines:
+To do this, find and delete the five lines contained within the first
+`<logger>` element that have attributes `id="typeLengths.t:h3n2_2deme"`,
+`id="changeCounts.t:h3n2_2deme"`, `id="nodeTypeCounts.t:h3n2_2deme"`,
+`id="rootTypeLogger.t:h3n2_2deme"` and `id="migModelLogger.t:h3n2_2deme"`. In
+their place, add the following lines:
 
 ```xml
 <log id="rootTypeLogger.t:h3n2_2deme" spec="multitypetreeVolz.util.TreeRootTypeLoggerVolz"
