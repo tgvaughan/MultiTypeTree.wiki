@@ -109,7 +109,7 @@ end of the element with the attribute `id="MTTUpDown.t:h3n2_2deme`, inclusive.
 In place of these operators, add the following lines:
 
 ```xml
-    <operator spec='multitypetreeVolz.operators.TypedSubtreeExchangeVolz' id='STX'
+<operator spec='multitypetreeVolz.operators.TypedSubtreeExchangeVolz' id='STX'
     weight="10" multiTypeTree="@Tree.t:h3n2_2deme" migrationModel="@migModel.t:h3n2_2deme"/>
 <operator spec="multitypetreeVolz.operators.TypedWilsonBaldingVolz" id="TWB"
     weight="10" multiTypeTree="@Tree.t:h3n2_2deme" migrationModel="@migModel.t:h3n2_2deme" alpha="0.2"/>
