@@ -23,8 +23,8 @@ essential that you complete the short version of the Beginner's Tutorial first.
 
 ## Software Requirements
 
-This tutorial has exactly the same software requirements as the [[Beginner's
-Tutorial (short version)|Beginner's-Tutorial-(short-version)]].
+This tutorial has exactly the same software requirements as the
+[[Beginner's Tutorial (short version)|Beginner's-Tutorial-(short-version)]].
 
 ## Installing BASTA
 
