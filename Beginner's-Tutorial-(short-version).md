@@ -1,7 +1,7 @@
 # Introduction
 
 In this tutorial, we will use the [BEAST 2](http://www.beast2.org/) package
-[MultiTypeTree](http://compevol.github.io/MultiTypeTree) to perform a Bayesian
+[MultiTypeTree](http://tgvaughan.github.io/MultiTypeTree) to perform a Bayesian
 phylogenetic analysis of an influenza data set using the structured coalescent
 model.
 
