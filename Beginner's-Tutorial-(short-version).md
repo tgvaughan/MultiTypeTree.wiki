@@ -95,7 +95,7 @@ Once the data is loaded, the next step is to specify the times at which the sequ
 
 1. Select the "Tip Dates" panel.
 2. Check the "use tip dates" checkbox.
-3. Click the "Guess" button at the top-right of the panel. This opens a dialog
+3. Click the "Auto-configure" button at the top-right of the panel. This opens a dialog
    that allows sample times to be loaded from a file or inferred (guessed) from
    the sequence labels.
 4. Because the times are included as the last element of the
@@ -326,10 +326,12 @@ index of a tree.  (Note that there are keyboard shortcuts for almost all
 commands in IcyTree and that these can be found by selecting "Keyboard
 shortcuts" from the "Help" menu.)
 
-Initially the trees edges will be uncoloured.  To colour the edges according to
-the edge type, open the "Style" menu, navigate to the "Colour edges by" submenu
-and select "type". A legend and axis can be added by choosing "Display legend"
-and "Display axis" from the same menu.
+Initially the trees edges will be uncoloured.  To colour the edges
+according to the edge type, open the "Style" menu, navigate to the
+"Colour edges by" submenu and select "type". A legend and axis can be
+added by choosing "Display legend" and "Display axis" from the same
+menu. *Note that the colours are assigned arbitrarily and may be
+different to those shown in the figures below.*
 
 The following shows the final tree of `h3n2_2deme.h3n2_2deme.map.log` in IcyTree, which
 represents our sampled estimate of the MAP multi-type tree:
