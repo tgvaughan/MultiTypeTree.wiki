@@ -137,7 +137,7 @@ with locations that match those in the sequence headers, as follows:
 ## Substitution model
 
 For this analysis, we will use the HKY substitution model with base frequencies
-empirically estiamted from the alignment. To configure this in BEAUti:
+empirically estimated from the alignment. To configure this in BEAUti:
 
 1. Switch to the "Site Model" panel.
 2. Select HKY from the drop-down menu (the default option is JC69).
@@ -158,7 +158,7 @@ dimensionless) but is instead a rate multiplier that in our case we fix at 1.
 For this analysis we assume a strict clock. Since our alignment contains
 sequences sampled at different times and those times are measured in years, we
 must use a real clock rate expressed in units of expected substitutions per
-site per year.  Usually the precise value is uknown and so the default behaviour of BEAUti is to assume this rate is to be estimated.  For this data, however, we happen to know the true value quite well and so we can fix the clock rate to this known value.
+site per year.  Usually the precise value is unknown and so the default behaviour of BEAUti is to assume this rate is to be estimated.  For this data, however, we happen to know the true value quite well and so we can fix the clock rate to this known value.
 
 To do this, first open the Mode menu and uncheck the "Automatic set clock rate" option:
 
@@ -295,7 +295,7 @@ threshold for acceptability. If this analysis were part of a serious study you
 would want to run the chain for another few million iterations to improve
 these. (In BEAST 2, analyses can be resumed - the samples you've already
 acquired will not be wasted.) For the purposes of this tutorial, however, these
-values are acceptible.
+values are acceptable.
 
 ## Tree log visualization
 
