@@ -283,7 +283,7 @@ Important traces are:
   migrations from location A to location B (**backward in time**).
 
 The panels tabs at the top-right of the window can be used to display one or
-more selected traces in various ways.  For example, selecting the three
+more selected traces in various ways.  For example, selecting the two
 population size traces and choosing the "Marginal prob distribution" panel
 results in the following useful comparison between the sampled population size
 marginal posterior distributions:
