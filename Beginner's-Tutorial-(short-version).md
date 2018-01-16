@@ -232,8 +232,12 @@ To save the model, simply select *Save* from the *File* menu:
 
 [[images_tutorial_short/FileSave.png]]
 
-Then enter a useful filename.  For this analysis, something like "h3n2_2deme" will
-suffice.  BEAUti will automatically append ".xml" to the file name you specify.
+Using the dialog box, navigate to the directory in which you'd like to
+keep the analysis files (the desktop, or some tutorial directory for
+instance).  Once this is done, enter a useful filename for the
+analysis XML file. For this analysis, something like "h3n2_2deme" will
+suffice.  BEAUti will automatically append ".xml" to the file name you
+specify.
 
 
 # Running the analysis using BEAST
