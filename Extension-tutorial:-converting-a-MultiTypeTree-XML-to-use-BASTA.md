@@ -1,3 +1,6 @@
+# WARNING
+**This tutorial is out-of-date.**  It is being kept here for archival purposes only.  Fur current information on how to set up BASTA analyses, refer to the [BASTA web page](https://bitbucket.org/nicofmay/basta-bayesian-structured-coalescent-approximation).
+
 # Introduction 
 
 Nicola De Maio and colleagues have developed and implemented an an extremely
