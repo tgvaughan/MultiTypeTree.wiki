@@ -8,9 +8,6 @@ This wiki is where tutorials describing how to use the MultiTypeTree package are
 deme analysis of a smaller data set.
     - **Analysis run time: 5 min approx**
 
-* An [[Extension tutorial: converting a MultiTypeTree XML to use BASTA|Extension-tutorial:-converting-a-MultiTypeTree-XML-to-use-BASTA]] (Requires completion of the short version of the Beginners' Tutorial.)
-    - **Analysis run time: 5 min approx**
-
 There are also some small HOWTOs for specific tasks:
 
 * [[Setting a custom initial tree]]  (This also covers performing type-only inferences on fixed trees.)
