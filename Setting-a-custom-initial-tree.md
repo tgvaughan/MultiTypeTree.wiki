@@ -26,7 +26,7 @@ Once you have the string representation of your tree, simply replace the `spec` 
    MY_TREE_STRING_HERE
 ]]>
 ```
-with MY_TREE_STRING_HERE replaced by the string representing your tree.  Additionally, comment out the `<migrationModel>` element and its children.
+with MY_TREE_STRING_HERE replaced by the string representing your tree.  Additionally, remove the `<migrationModel>` element and its children.
 
 That's it!  Running beast on this file should now initialse the tree state using your chosen typed tree.
 
