@@ -11,3 +11,5 @@ deme analysis of a smaller data set.
 There are also some small HOWTOs for specific tasks:
 
 * [[Setting a custom initial tree]]  (This also covers performing type-only inferences on fixed trees.)
+
+* [[Dealing with Linux library problems]]
